@@ -16,13 +16,13 @@ export const routes: Record<string, Route> = {
   '/': {
     title: 'Totono | Nearshore AI software development factory',
     description:
-      'Nearshore software development powered by AI agents, at a fraction of US agency rates. Engineers in Argentina and a fleet of AI agents ship on your codebase; the control plane keeps you in control.',
+      'Nearshore software development powered by AI agents, at a fraction of US agency rates. Engineers in Argentina and a fleet of AI agents ship on your codebase, with AI tools for engineers we build ourselves.',
     Component: HomePage,
   },
   '/about': {
     title: 'About Totono | A nearshore agentic software factory',
     description:
-      'One engineer and a fleet of agents on your codebase, and a control plane to run it. Engineers in Argentina, a US company. Led by Antonio Tralice (YC S20).',
+      'One engineer and a fleet of agents on your codebase, run on the AI tools we build (skilllib, AppMap). Engineers in Argentina, a US company. Led by Antonio Tralice (YC S20).',
     Component: AboutPage,
   },
   '/nearshore-ai-software-development': {
@@ -46,7 +46,7 @@ export const routes: Record<string, Route> = {
   '/faq': {
     title: 'FAQ | Totono',
     description:
-      'Frequently asked questions about Totono: the nearshore agentic software factory, the control plane, who does the work, and pricing.',
+      'Frequently asked questions about Totono: the nearshore agentic software factory, the tools we build, who does the work, and pricing.',
     Component: FAQPage,
   },
   '/disambiguation': {

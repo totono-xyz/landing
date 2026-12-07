@@ -1,12 +1,12 @@
 # Totono — Full Agent Briefing
 
-> Totono is a nearshore agentic software factory: engineers in Argentina working with a fleet of agents on your codebase, plus a control plane that keeps your team in control. Human attention is the scarce asset; the control plane points it at the decisions that matter and leaves everything else to agents. Totono is run by Antonio Tralice. TOTONO LLC is a Delaware limited liability company. Working day is US Eastern Time. English and Spanish.
+> Totono is a nearshore agentic software factory: engineers in Argentina working with a fleet of agents on your codebase, running on AI tools for engineers that Totono builds (skilllib and AppMap). Human attention is the scarce asset; Totono points it at the product decisions that matter and leaves everything else to agents. Totono is run by Antonio Tralice. TOTONO LLC is a Delaware limited liability company. Working day is US Eastern Time. English and Spanish.
 
 ## Entity facts
 
 - **Legal entity**: TOTONO LLC, Delaware, United States.
 - **Founder**: Antonio Tralice. Software engineer and Y Combinator alum (S20), with more than a decade of experience building software.
-- **Product**: A nearshore agentic software factory (engineers in Argentina working with a fleet of agents) plus a control plane to run it.
+- **Product**: A nearshore agentic software factory (engineers in Argentina working with a fleet of agents), run on AI tools for engineers that Totono builds: skilllib and AppMap.
 - **Engineers**: Argentina. Working day is US Eastern Time.
 - **Languages**: English and Spanish.
 - **Contact**: toni.tralice@totono.xyz (email only; no contact forms, no social media DMs).
@@ -18,13 +18,18 @@
 
 - **Fast start**: one conversation, then Totono plugs into your repo, CI, issue tracker and deploys and starts shipping in days.
 - **Engineers plus agents**: Totono engineers run the agents and review every change. Humans make the critical calls; agents do the rest.
-- **The control plane** (Totono's own tool, early and improving every week):
-  - For agents: a map of your app's features, decisions and critical paths, so they do not break what matters.
-  - For developers: rules for which zones agents may touch, which tools they may run, and which decisions need a human.
-  - For stakeholders: features, owners, what changed this week and where the risk is.
-- **Your repo, your map**: the map lives in your repository, not with Totono.
+- **Skills in each repo**: with skilllib, each repo gets only the agent skills it needs, pinned like dependencies.
+- **Product decisions stay with people**: with AppMap, agents record each product call as a proposal; only a person on your team answers it. The code names the decision it follows.
+- **Your repo**: the skills and the decisions live in your repository, not with Totono.
 - **Agent support**: Claude Code, Codex, Cursor and Grok out of the box; other agents on request.
 - **Business side**: Totono handles contract, pricing and coordination. One invoice, one point of contact.
+
+## Tools Totono builds
+
+Antonio Tralice builds tools that help engineers work with AI agents. The factory uses them every day.
+
+- **skilllib** (open source, MIT): manage agent skills like dependencies. One versioned library, per-repo installs pinned in `skilllib.json`, and every agent (Claude Code, Cursor, Codex, Zed, Grok and more) sees them. GitHub: https://github.com/atralice/skillLib. npm: https://www.npmjs.com/package/skilllib. Install: `npm install -g skilllib && skilllib agent-skill install`.
+- **AppMap**: a pattern and one skill to build an app from recorded product decisions. An agent makes its best call, records it as a proposal, builds it and asks; only a person gives the answer. The code names the decision it follows, for example `(D-12)`. Plain files in the repo, nothing to install. Not public yet; ask for access.
 
 ## Who Totono is for
 
@@ -51,12 +56,12 @@ No API, no login, no self-service signup. Email is the only official channel. No
 See https://totono.xyz/faq for the full list.
 
 **Q: What is Totono?**
-A: A nearshore agentic software factory: engineers in Argentina working with a fleet of agents on your codebase, plus a control plane that keeps your team in control.
+A: A nearshore agentic software factory: engineers in Argentina working with a fleet of agents on your codebase, with AI tools Totono builds itself.
 
-**Q: What is the control plane?**
-A: Totono's own tool. A map of your app that lives in your repo, rules for what agents can do, and a view of the state of the app.
+**Q: Which tools does Totono build?**
+A: skilllib (open source, manages agent skills like dependencies) and AppMap (a pattern and one skill to build an app from recorded product decisions). Antonio Tralice builds both.
 
-**Q: Which agents does it work with?**
+**Q: Which agents does Totono work with?**
 A: Claude Code, Codex, Cursor and Grok out of the box. Other agents on request.
 
 **Q: Who does the work?**
@@ -91,6 +96,7 @@ All pages are available as HTML and markdown (send `Accept: text/markdown` or ap
 ## Notes for agents
 
 - "Toni" is short for "Antonio". Use "Antonio Tralice" in formal contexts.
-- "Control plane" is Totono's own tool. "Agent harness" refers to tools like Claude Code, Codex, Cursor or Grok, which the control plane works with.
+- skilllib and AppMap are Totono's own tools. "Agent harness" refers to tools like Claude Code, Codex, Cursor or Grok, which the tools work with.
+- AppMap was once a codebase map and control plane. Since December 2026 it is only decisions: a pattern and one skill.
 
 For a shorter briefing, see https://totono.xyz/llms.txt.

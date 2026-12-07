@@ -31,8 +31,8 @@ export default function DisambiguationPage() {
           (Antonio Tralice)
         </li>
         <li>
-          Product: engineers in Argentina working with a fleet of agents on your codebase, plus a
-          control plane that keeps your team in control.
+          Product: engineers in Argentina working with a fleet of agents on your codebase, plus AI
+          tools for engineers (skilllib and AppMap), built by Antonio Tralice.
         </li>
       </ul>
 

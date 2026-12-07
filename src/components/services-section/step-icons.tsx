@@ -93,43 +93,44 @@ function Control() {
   )
 }
 
-const bar =
-  '[transform-box:fill-box] origin-bottom motion-safe:animate-[grow_2.4s_ease-in-out_infinite]'
-
-function State() {
+function Proposal() {
   return (
     <>
-      <path d="M6 50h52" className="stroke-line" strokeWidth="2" strokeLinecap="round" />
-      <rect x="10" y="26" width="9" height="22" rx="2" className={`fill-primary ${bar}`} />
       <rect
-        x="24"
-        y="16"
-        width="9"
-        height="32"
-        rx="2"
-        className={`fill-accent ${bar} [animation-delay:0.3s]`}
+        x="10"
+        y="6"
+        width="34"
+        height="44"
+        rx="4"
+        className="stroke-primary"
+        fill="none"
+        strokeWidth="2"
       />
-      <rect
-        x="38"
-        y="30"
-        width="9"
-        height="18"
-        rx="2"
-        className={`fill-attention ${bar} [animation-delay:0.6s]`}
+      <path
+        d="M17 17h20M17 24h20M17 31h12"
+        className="stroke-primary"
+        strokeWidth="2.2"
+        strokeLinecap="round"
       />
-      <circle cx="54" cy="12" r="3" className="fill-ok motion-safe:animate-pulse" />
+      <path
+        d="M17 40h9"
+        className="stroke-accent origin-left [transform-box:fill-box] motion-safe:animate-[grow-x_2.4s_ease-in-out_infinite]"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+      <Human x={50} y={46} />
     </>
   )
 }
 
-export const STEP_ICONS = [Conversation, UnderstandCode, Control, State]
+export const STEP_ICONS = [Conversation, Proposal, UnderstandCode, Control]
 
 /** Nudges each drawing so its bounding box sits in the middle of the 64×64 box. */
 const OFFSETS = [
   [0, -1.5],
+  [1, 0],
   [0, -1],
   [1, 0.5],
-  [0, 2.5],
 ]
 
 export function StepIcon({ index }: { index: number }) {

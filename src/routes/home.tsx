@@ -1,9 +1,10 @@
 import { ContactSection } from '@/components/contact-section'
 import { Footer } from '@/components/footer'
-import { ControlPlaneSection } from '@/components/control-plane-section'
+import { ToolsSection } from '@/components/tools-section'
 import { HeroSection } from '@/components/hero-section'
 import { ServicesSection } from '@/components/services-section'
 import { TopNavBar } from '@/components/top-nav-bar'
+import { OwnSection } from '@/components/own-section'
 
 export default function HomePage() {
   return (
@@ -13,7 +14,8 @@ export default function HomePage() {
       <main className="flex-grow pt-[77px]">
         <HeroSection />
         <ServicesSection />
-        <ControlPlaneSection />
+        <OwnSection />
+        <ToolsSection />
         <ContactSection />
       </main>
 

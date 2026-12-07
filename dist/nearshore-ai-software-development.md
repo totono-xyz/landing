@@ -18,7 +18,7 @@ Agents write most of the code. Our engineers plan the work, run the agents and r
 
 - Traditional outsourcing agency: you pay for headcount. With Totono, you pay for an engineer whose agents do the work of several.
 - Hiring in-house: months to recruit. We connect to your repo, CI, tracker and deploys, and start shipping in days.
-- Using AI agents yourself: someone still has to run them and check their work. Our engineers do that, and the [control plane](https://totono.xyz/#control-plane) keeps your team in charge of what agents can touch.
+- Using AI agents yourself: someone still has to run them and check their work. Our engineers do that, with [tools we build](https://totono.xyz/#tools) for this work, and your team answers the product decisions.
 
 ## What is a nearshore AI software factory?
 
@@ -30,7 +30,7 @@ Yes. Argentina costs less than a US-based team, and agents do much of the work, 
 
 ## Is cheaper also riskier?
 
-No. Your developers decide what agents may touch, critical changes wait for a human, and every pull request is reviewed by an engineer.
+No. Agents record each product call for a person on your team to answer, and an engineer reviews every pull request.
 
 ## Do I contract with a foreign company?
 
