@@ -11,7 +11,7 @@ const FAQ = [
   ],
   [
     'Is cheaper also riskier?',
-    'No. Your developers decide what agents may touch, critical changes wait for a human, and every pull request is reviewed by an engineer.',
+    'No. Agents record each product call for a person on your team to answer, and an engineer reviews every pull request.',
   ],
   [
     'Do I contract with a foreign company?',
@@ -76,8 +76,8 @@ export default function NearshorePage() {
           </li>
           <li>
             Using AI agents yourself: someone still has to run them and check their work. Our
-            engineers do that, and the <a href="/#control-plane">control plane</a> keeps your team
-            in charge of what agents can touch.
+            engineers do that, with <a href="/#tools">tools we build</a> for this work, and your
+            team answers the product decisions.
           </li>
         </ul>
 

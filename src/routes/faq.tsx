@@ -3,14 +3,18 @@ import { Page } from '@/components/page'
 const FAQ = [
   [
     'What is Totono?',
-    'A nearshore agentic software factory: engineers in Argentina working with a fleet of agents on your codebase, plus a control plane that keeps your team in control. TOTONO LLC, Delaware.',
+    'A nearshore agentic software factory: engineers in Argentina working with a fleet of agents on your codebase, with AI tools we build ourselves. TOTONO LLC, Delaware.',
   ],
   [
-    'What is the control plane?',
-    'Our own tool. A map of your app that lives in your repo, rules for what agents can do, and a view of the state of the app. Early and improving every week.',
+    'Which tools do you build?',
+    'skilllib, an open-source tool to manage agent skills like dependencies, and AppMap, a pattern and one skill to build an app from recorded product decisions. Antonio Tralice builds both, and the factory uses them every day.',
   ],
   [
-    'Which agents does it work with?',
+    'Can I use the tools without hiring you?',
+    'Yes. skilllib is open source on GitHub and npm. AppMap is not public yet; ask for access.',
+  ],
+  [
+    'Which agents do you work with?',
     "Claude Code, Codex, Cursor and Grok out of the box. Using a different agent? Ask, and we'll make it work.",
   ],
   [
@@ -23,7 +27,7 @@ const FAQ = [
   ],
   [
     'Do I keep control of my code?',
-    'Yes. The map lives in your repo. Your developers decide what agents can touch, and important decisions go through a human.',
+    'Yes. Everything lives in your repo: the skills and the decisions. Agents propose product decisions; only a person on your side answers them.',
   ],
   [
     'Why nearshore?',

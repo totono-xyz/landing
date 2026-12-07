@@ -2,34 +2,34 @@ import { Page } from '@/components/page'
 
 export default function AboutPage() {
   return (
-    <Page
-      label="About"
-      title="A nearshore agentic software factory, and the control plane to run it."
-    >
+    <Page label="About" title="A nearshore agentic software factory, run on the AI tools we build.">
       <p>
         One engineer and a fleet of agents, working on your codebase. We connect to your stack and
-        start shipping in days. The control plane keeps your team in control.
+        start shipping in days. The agents run on tools we build for engineers who work with AI.
       </p>
 
       <h2>Why it works</h2>
       <p>
-        Human attention is the scarce asset now. The control plane points it at the decisions that
-        matter, and leaves everything else to agents.
+        Human attention is the scarce asset now. We point it at the product decisions that matter,
+        and leave everything else to agents.
       </p>
 
-      <h2>The control plane</h2>
-      <ul>
-        <li>For agents: a map of your app's features, decisions and critical paths.</li>
-        <li>
-          For developers: decide what agents may touch, which tools they run, and which decisions
-          need a human.
-        </li>
-        <li>For stakeholders: features, owners, what changed this week and where the risk is.</li>
-      </ul>
+      <h2>The tools</h2>
       <p>
-        The map lives in your repo. It works with Claude Code, Codex, Cursor and Grok. Our own tool,
-        early and improving every week.
+        Antonio Tralice builds tools that help engineers work with AI agents. The factory uses them
+        every day.
       </p>
+      <ul>
+        <li>
+          <a href="https://github.com/atralice/skillLib">skilllib</a> (open source): manage agent
+          skills like dependencies. One library, per-repo installs, and every agent sees them.
+        </li>
+        <li>
+          AppMap: a pattern and one skill to build an app from recorded product decisions. Agents
+          propose, a person answers, and the code names the decision it follows. Not public yet.
+        </li>
+      </ul>
+      <p>They work with Claude Code, Codex, Cursor, Grok and other agents.</p>
 
       <h2>Nearshore</h2>
       <p>

@@ -11,7 +11,7 @@ This page clarifies which Totono you are looking at. There are multiple entities
 - Contact: [toni.tralice@totono.xyz](mailto:toni.tralice@totono.xyz)
 - GitHub: [https://github.com/totono-xyz](https://github.com/totono-xyz) (Organization) and [https://github.com/atralice](https://github.com/atralice) (Antonio Tralice)
 - LinkedIn: [https://www.linkedin.com/in/antoniotralice](https://www.linkedin.com/in/antoniotralice) (Antonio Tralice)
-- Product: engineers in Argentina working with a fleet of agents on your codebase, plus a control plane that keeps your team in control.
+- Product: engineers in Argentina working with a fleet of agents on your codebase, plus AI tools for engineers (skilllib and AppMap), built by Antonio Tralice.
 
 ## This Totono is NOT:
 

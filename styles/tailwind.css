@@ -109,6 +109,8 @@
   --color-dark-body: #b7bdc6;
   --color-on-dark: #e9ebee;
   --color-accent-on-dark: #8fa8ff;
+  --color-attention-on-dark: #ff9a6b;
+  --color-ok-on-dark: #6fd59b;
 }
 
 @keyframes shimmer {
@@ -122,7 +124,44 @@
 }
 
 html {
+  color-scheme: light;
   scroll-behavior: smooth;
+}
+
+/* The page follows the system. Tokens above are the light page; these are the same roles in the dark. */
+@media (prefers-color-scheme: dark) {
+  html {
+    color-scheme: dark;
+  }
+
+  :root {
+    --color-background: #101114;
+    --color-surface: #181b20;
+    --color-primary: #f3f1ec;
+    --color-on-primary: #14161a;
+    --color-on-surface: #f3f1ec;
+    --color-on-surface-variant: #c4c8ce;
+    --color-muted: #9aa1ab;
+    --color-line: #2c3138;
+    --color-line-soft: #23272d;
+    --color-secondary: #9eb6ff;
+    --color-accent: #3d6bff;
+    --color-accent-hover: #5c84ff;
+    --color-highlight: #2a3658;
+    --color-ok: #3dbe78;
+    --color-attention: #e85d2c;
+    --color-attention-hover: #f07448;
+    --color-dark: #0c0e12;
+    --color-dark-raised: #16191e;
+    --color-dark-line: #2a2f36;
+    --color-dark-line-strong: #3a414b;
+    --color-dark-muted: #9aa1ab;
+    --color-dark-body: #c4c8ce;
+    --color-on-dark: #f3f1ec;
+    --color-accent-on-dark: #9eb6ff;
+    --color-attention-on-dark: #ff9a6b;
+    --color-ok-on-dark: #6fd59b;
+  }
 }
 
 /* Step icon animations (How it works) */
@@ -181,5 +220,26 @@ html {
   }
   50% {
     transform: scaleY(1);
+  }
+}
+
+/* Hero terminal cursor */
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes grow-x {
+  0%,
+  100% {
+    transform: scaleX(0.4);
+  }
+  50% {
+    transform: scaleX(1);
   }
 }

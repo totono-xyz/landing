@@ -11,8 +11,8 @@ function TopNavBar() {
             <a className="hover:text-secondary" href="/#how">
               How it works
             </a>
-            <a className="hover:text-secondary" href="/#control-plane">
-              The control plane
+            <a className="hover:text-secondary" href="/#tools">
+              Tools
             </a>
             <a className="hover:text-secondary" href="/faq">
               FAQ

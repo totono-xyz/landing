@@ -1,62 +1,98 @@
-v1.1 // 2026
-# A nearshore agentic software factory, and the control plane to run it.
+Nearshore agentic software factory
 
-We connect to your codebase and agents start shipping. The control plane decides what they touch and what needs a human, and shows you the state of your app.
+# Ship your software faster, for less. You keep the product calls.
 
-[Get in touch](https://totono.xyz/#contact)[How you stay in control](https://totono.xyz/#control-plane)
-Engineers in Argentina · US hours · US contract
+Our engineers in Argentina run AI coding agents on your code and check every change. You answer the product questions in one line. Work starts in days. You get a US contract, one invoice and one point of contact.
 
-Bring your own harness
+[Email us](mailto:toni.tralice@totono.xyz)
+
+[How price works](https://totono.xyz/#price)
+The founder replies within two business days. The first call and the written proposal are free.
+
+- Engineers in Argentina
+- TOTONO LLC, Delaware
+- US Eastern hours
+- English and Spanish
+
+D-12A product decision
+
+Example
+
+The question
+
+A customer cancels after the order ships. What do they get back?
+
+- The full priceGain: Simple for the customer. Risk: The shop loses the shipping cost on each return.
+- The price without shippingAgent proposes · builtGain: A return costs the shop nothing. Risk: Some customers can find it unfair.
+
+Your answer
+
+Without shipping, yes.
+
+Now it is a rule. Only a person can answer, and the code points to the decision:
+
+// Refund keeps the shipping cost (D-12)
+
+Example. Agents make their best call, build it and ask. You give the answer, and it stays in your project.
+Works with the AI tools your team uses
 - [Claude Code](https://claude.com/product/claude-code)
 - [Codex](https://openai.com/codex/)
 - [Cursor](https://cursor.com/)
 - [Grok](https://grok.com/)
+- Others on request
 
-How it works
-## Hire us, and agents ship on your codebase within days.
+How it works · what it costs
+## You know the price before any work starts.
 
-- One conversation: Then we plug into your stack (repo, CI, issue tracker, deploys) and start shipping in days, not months.
-- Agents understand your code: We create a map so agents know your app's features, decisions and critical paths.
-- Developers stay in control: Your team decides what agents may touch, which tools they can use, and which critical decisions should go through a human.
-- Everyone sees the state: Stakeholders get a plain view of features, owners, what changed this week and where the risk is.
-Human attention is the scarce asset now. We point it at the decisions that matter, and leave everything else to agents.
+Every project gets its own written proposal. It is free, and nothing starts until you agree to it.
 
-The business sideWe handle contract, pricing and coordination. One invoice, one point of contact.
+- Email us: Tell us what you want built. We reply within two business days to set up a free call.
+- Get a written price: Scope, timeline and price, in writing. The proposal is free, and you decide before any work starts.
+- We connect to your tools: We get access to your code and the tools your team uses. Work starts in days.For engineers: Repo, CI, issue tracker, deploys.
+- You get checked work: AI agents build. An engineer checks every change. You answer the product questions.For engineers: Delivered as reviewed pull requests.
+### Why it costs less
 
-The control plane
-## One map of your app. For agents, developers and stakeholders.
+Less than a US agency or an in-house team, for two plain reasons.
 
-It lives in your repo. Agents read it, developers control it, everyone sees it.
+Engineers in ArgentinaOur engineers work from Argentina, where costs are lower than in the US.
 
-For agents
-Understand the code before changing it:
-A small, high-signal slice of the map: features, decisions, owners and critical paths. Less rediscovery, fewer broken things.
+AI agents do much of the workSo one engineer covers what usually takes several. Their time goes into checking the work.
 
-$
-map pack checkout
-feature checkout · critical
-owner @payments-lead
-rule no schema changes w/o review
+What you own and see
+## Your project stays in your hands.
 
-For developers
-Decide what agents can do:
-Set which zones agents may touch, which tools they may run, and which decisions block until a human signs off.
+The work, the agent instructions and the decisions all live where you can see them: in your own repository.
 
-- auth/**Human decides
-- db:writeOwner only
-- onboarding/**Agents ship
+- The work lives in your codeEverything we build goes into your own code repository.
+- You see every changeEach change is visible to you, and an engineer has checked it first.For engineers: Reviewed pull requests in your repo.
+- The rules stay with your projectThe instructions our agents follow and the business decisions you make are plain files in your repository.For engineers: skilllib.json and decision files, next to your code.
+- A US contract, one invoiceYou sign with TOTONO LLC, a Delaware company, and get one invoice. We work US Eastern hours, in English or Spanish.
 
-For stakeholders
-Know the state of the app:
-Features, owners, what changed this week and where the risk is. No code, no standups to decode.
+Our tools
+## Two tools that keep the agents on track.
 
-FeatureThis weekCheckout1 decision waitingOnboardingShippedReportsNo owner yet
+Our founder built them. We use them every day on client work.
 
-Built in-house. Improved every week on real projects.
+### Every agent on your project follows the same instructions.
 
-Contact
-## One engineer. A fleet of agents. Your software factory.
+The instructions our agents use are versioned and kept with your project, so every agent works from the same ones.
 
-Tell us what you want shipped. We reply within two business days.
+skilllib · Open source (MIT). Agent skills managed like dependencies, pinned per repo in skilllib.json.
 
-[toni.tralice@totono.xyz](mailto:toni.tralice@totono.xyz)
+[GitHub](https://github.com/atralice/skillLib)[npm](https://www.npmjs.com/package/skilllib)
+
+### Every business decision is written down, and the code points to it.
+
+Agents do not guess quietly. They propose, build and ask. Your answer becomes a rule that you can read later.
+
+AppMap · A pattern and one skill. Decisions are plain files in the repo; code names them, as in (D-12). Not public yet.
+
+[Ask for access](https://totono.xyz/#contact)
+
+One email to start
+## Tell us what you want built.
+
+- We reply within two business days.
+- You get a free call.
+- You get a written proposal with the price.
+[Email us](mailto:toni.tralice@totono.xyz)toni.tralice@totono.xyz

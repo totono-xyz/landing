@@ -44,6 +44,7 @@ export function toMarkdown(html: string, base: string): string {
   const block: Record<string, (t: string) => string> = {
     h1: (t) => `# ${t}\n\n`,
     h2: (t) => `## ${t}\n\n`,
+    h3: (t) => `### ${t}\n\n`,
     p: (t) => `${t}\n\n`,
     li: (t) => `- ${t}\n`,
     dt: (t) => `- **${t}**: `,
@@ -54,7 +55,7 @@ export function toMarkdown(html: string, base: string): string {
       /<a [^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g,
       (_, href, t) => `[${inner(t)}](${new URL(href, base)})`,
     )
-    .replace(/<(h1|h2|p|li|dt|dd)\b[^>]*>([\s\S]*?)<\/\1>/g, (_, tag, t) => block[tag](inner(t)))
+    .replace(/<(h1|h2|h3|p|li|dt|dd)\b[^>]*>([\s\S]*?)<\/\1>/g, (_, tag, t) => block[tag](inner(t)))
     .replace(/<\/(ul|dl|section|span|div)>/g, '\n')
     .replace(/<[^>]+>/g, '')
   return (
