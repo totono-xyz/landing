@@ -1,19 +1,20 @@
 About
-# A nearshore agentic software factory, and the control plane to run it.
+# A nearshore agentic software factory, run on the AI tools we build.
 
-One engineer and a fleet of agents, working on your codebase. We connect to your stack and start shipping in days. The control plane keeps your team in control.
+One engineer and a fleet of agents, working on your codebase. We connect to your stack and start shipping in days. The agents run on tools we build for engineers who work with AI.
 
 ## Why it works
 
-Human attention is the scarce asset now. The control plane points it at the decisions that matter, and leaves everything else to agents.
+Human attention is the scarce asset now. We point it at the product decisions that matter, and leave everything else to agents.
 
-## The control plane
+## The tools
 
-- For agents: a map of your app's features, decisions and critical paths.
-- For developers: decide what agents may touch, which tools they run, and which decisions need a human.
-- For stakeholders: features, owners, what changed this week and where the risk is.
+Antonio Tralice builds tools that help engineers work with AI agents. The factory uses them every day.
 
-The map lives in your repo. It works with Claude Code, Codex, Cursor and Grok. Our own tool, early and improving every week.
+- [skilllib](https://github.com/atralice/skillLib) (open source): manage agent skills like dependencies. One library, per-repo installs, and every agent sees them.
+- AppMap: a pattern and one skill to build an app from recorded product decisions. Agents propose, a person answers, and the code names the decision it follows. Not public yet.
+
+They work with Claude Code, Codex, Cursor, Grok and other agents.
 
 ## Nearshore
 
