@@ -50,7 +50,13 @@ export function toMarkdown(html: string, base: string): string {
     dt: (t) => `- **${t}**: `,
     dd: (t) => t,
   }
+  // Code keeps its line breaks and its indentation: each <pre> leaves the text and comes back fenced.
+  const code: string[] = []
   const md = dropHidden(html)
+    .replace(/<pre\b[^>]*>([\s\S]*?)<\/pre>/g, (_, body: string) => {
+      code.push(decode(body.replace(/<[^>]+>/g, '')).trimEnd())
+      return `\n\n\u0000${code.length - 1}\u0000\n\n`
+    })
     .replace(
       /<a [^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g,
       (_, href, t) => `[${inner(t)}](${new URL(href, base)})`,
@@ -63,6 +69,7 @@ export function toMarkdown(html: string, base: string): string {
       .split('\n')
       .map((line) => line.trim())
       .join('\n')
+      .replace(/\s*\u0000(\d+)\u0000\s*/g, (_, i) => `\n\n\`\`\`\n${code[Number(i)]}\n\`\`\`\n\n`)
       .replace(/\n{3,}/g, '\n\n')
       .trim() + '\n'
   )
@@ -100,7 +107,7 @@ export function prerender(): Plugin {
         const render = (
           route: string,
           name: string,
-          { title, description }: { title: string; description: string },
+          { title, description, font }: { title: string; description: string; font?: string },
         ) => {
           const url = SITE_URL + route
           const body = renderToString(createElement(App, { path: route }))
@@ -112,6 +119,14 @@ export function prerender(): Plugin {
               /(<link rel="alternate" type="text\/markdown" href=")[^"]*(")/,
               `$1${SITE_URL}/${name}.md$2`,
             )
+          if (font) {
+            html = html
+              .replace(/\s*<link\s+rel="preload"[^>]*>/g, '')
+              .replace(
+                '</title>',
+                `</title>\n    <link rel="preload" href="${font}" as="font" type="font/woff2" crossorigin />`,
+              )
+          }
           html = setMeta(html, 'name="description"', description)
           html = setMeta(html, 'property="og:url"', url)
           html = setMeta(html, 'property="og:title"', title)

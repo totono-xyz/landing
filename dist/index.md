@@ -85,9 +85,9 @@ skilllib · Open source (MIT). Agent skills managed like dependencies, pinned pe
 
 Agents do not guess quietly. They propose, build and ask. Your answer becomes a rule that you can read later.
 
-AppMap · A pattern and one skill. Decisions are plain files in the repo; code names them, as in (D-12). Not public yet.
+Dogma · A pattern and one skill. Decisions are plain files in the repo; code names them, as in (D-12).
 
-[Ask for access](https://totono.xyz/#contact)
+[How Dogma works](https://totono.xyz/dogma)[GitHub](https://github.com/atralice/dogma)
 
 One email to start
 ## Tell us what you want built.

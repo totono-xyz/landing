@@ -20,6 +20,9 @@ const pages = {
   'privacy.html': '/privacy',
   'faq.html': '/faq',
   'disambiguation.html': '/disambiguation',
+  'dogma.html': '/dogma',
+  'dogma/details.html': '/dogma/details',
+  'nearshore-ai-software-development.html': '/nearshore-ai-software-development',
 }
 
 for (const [file, route] of Object.entries(pages)) {
@@ -65,9 +68,49 @@ test('home, about and llms.txt all say "agentic software factory" so agents can 
 })
 
 test('nested copies match the flat pages so /about and /about/ serve the same HTML', () => {
-  for (const route of ['about', 'contact', 'privacy', 'faq', 'disambiguation']) {
+  for (const route of [
+    'about',
+    'contact',
+    'privacy',
+    'faq',
+    'disambiguation',
+    'dogma',
+    'dogma/details',
+  ]) {
     assert.equal(read(`${route}/index.html`), read(`${route}.html`))
   }
+})
+
+// The site of Totono has a page for Dogma (D-648b-1 in github.com/atralice/dogma).
+test('the markdown of the Dogma pages keeps code fenced, with its line breaks and its indentation', () => {
+  const md = read('dogma.md')
+  assert.match(md, /```\nnpx skills add atralice\/dogma --skill decisions\n```/)
+  assert.match(md, /\n\+   return order\.total;\n```/, 'a diff line keeps its sign')
+  assert.match(
+    read('dogma/details.md'),
+    /```\nuid: 7c1f0c0e-[\s\S]*?\n  minus-shipping:\n    is: The price without the shipping cost\.\n[\s\S]*?\n```/,
+  )
+})
+
+test('the Dogma example works with no JavaScript: both answers are in the HTML', () => {
+  const html = read('dogma.html')
+  assert.equal(html.match(/<input [^>]*name="dogma-answer"/g).length, 2)
+  assert.match(text(html), /If you answer 1: Got it/)
+  assert.match(text(html), /If you answer 2: Got it/)
+})
+
+test('the home page links to Dogma, and the two Dogma pages link to each other', () => {
+  assert.match(read('index.html'), /href="\/dogma"/)
+  assert.match(read('dogma.html'), /href="\/dogma\/details"/)
+  assert.match(read('dogma/details.html'), /href="\/dogma"/)
+})
+
+test('each page preloads only the fonts that it uses', () => {
+  const preloads = (file) =>
+    [...read(file).matchAll(/<link\s+rel="preload"\s+href="\/fonts\/([^"]+)"/g)].map((m) => m[1])
+  assert.deepEqual(preloads('index.html'), ['manrope-var.woff2', 'ibm-plex-sans-var.woff2'])
+  for (const file of ['dogma.html', 'dogma/details.html'])
+    assert.deepEqual(preloads(file), ['atkinson-hyperlegible-next-var.woff2'], file)
 })
 
 test('404.html points agents at home, sitemap and llms.txt and is noindex', () => {
