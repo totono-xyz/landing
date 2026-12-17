@@ -92,6 +92,16 @@ test('the markdown of the Dogma pages keeps code fenced, with its line breaks an
   )
 })
 
+/** The declarations of the inlined CSS rule that styles the class `cls`, or '' if there is none. */
+const rule = (html, cls) => {
+  const sel = '.' + cls.replace(/[[\]#:]/g, '\\$&')
+  const css = html.match(/<style[^>]*>[\s\S]*?<\/style>/g).join('')
+  for (const [, selectors, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g))
+    if (selectors.split(',').some((s) => s.trim() === sel || s.trim().startsWith(`${sel}:`)))
+      return body
+  return ''
+}
+
 test('the Dogma example works with no JavaScript: each panel shows only in the state that its label names', () => {
   const html = read('dogma.html')
   const example = html.slice(html.indexOf('class="group '))
@@ -114,8 +124,15 @@ test('the Dogma example works with no JavaScript: each panel shows only in the s
     const state = cls.split(' ').filter((c) => c === 'hidden' || c.startsWith('group-has-'))
     assert.deepEqual(state.sort(), [...shows[label]].sort(), label)
   }
-  for (const has of [':has(:checked)', ':has(#answer-1:checked)', ':has(#answer-2:checked)'])
-    assert.ok(html.includes(has), `no CSS for ${has}`)
+  // Each state class has its own rule in the inlined CSS.
+  for (const [cls, display] of [
+    ['hidden', 'none'],
+    ['group-has-[:checked]:hidden', 'none'],
+    ['group-has-[#answer-2:checked]:hidden', 'none'],
+    ['group-has-[#answer-1:checked]:block', 'block'],
+    ['group-has-[#answer-2:checked]:block', 'block'],
+  ])
+    assert.match(rule(html, cls), new RegExp(`display:${display}`), cls)
 })
 
 test('the markdown copy of the Dogma example says which answer each file shows', () => {
@@ -134,6 +151,12 @@ test('the markdown copy keeps code as it is and keeps the next text out of a lis
   const dl = '<dl><div><dt>a</dt><dd>b</dd></div><div><dt>c</dt><dd>d</dd></div></dl>'
   assert.equal(toMarkdown(dl, 'https://x/'), '- **a**: b\n- **c**: d\n')
   assert.match(read('index.md'), /- You get a written proposal with the price\.\n\n\[Email us\]/)
+})
+
+test('an empty line in a code panel keeps the height of one line', () => {
+  const html = read('dogma/details.html')
+  assert.equal(html.match(/<span class="block min-h-\[1lh\][^"]*"><\/span>/g).length, 2)
+  assert.match(rule(html, 'min-h-[1lh]'), /min-height:1lh/)
 })
 
 test('the home page links to Dogma, and the two Dogma pages link to each other', () => {
