@@ -92,11 +92,21 @@ test('the markdown of the Dogma pages keeps code fenced, with its line breaks an
   )
 })
 
-test('the Dogma example works with no JavaScript: both answers are in the HTML, and CSS picks one', () => {
+test('the Dogma example works with no JavaScript: each panel shows only in the state that its label names', () => {
   const html = read('dogma.html')
   assert.equal(html.match(/<input [^>]*name="dogma-answer"/g).length, 2)
-  assert.match(text(html), /If you answer 1: Got it/)
-  assert.match(text(html), /If you answer 2: Got it/)
+  const shows = {
+    'Before you answer': ['group-has-[:checked]:hidden'],
+    'Before you answer, or if you answer 1': ['group-has-[#answer-2:checked]:hidden'],
+    'If you answer 1': ['hidden', 'group-has-[#answer-1:checked]:block'],
+    'If you answer 2': ['hidden', 'group-has-[#answer-2:checked]:block'],
+  }
+  const panels = [
+    ...html.matchAll(/class="([^"]*)"[^>]*><p[^>]*><span class="sr-only">([^<]*): <\/span>/g),
+  ]
+  assert.equal(panels.length, 8)
+  for (const [, cls, label] of panels)
+    for (const want of shows[label]) assert.ok(cls.split(' ').includes(want), `${label}: ${want}`)
   for (const n of [1, 2])
     assert.ok(html.includes(`:has(#answer-${n}:checked)`), `no CSS for answer ${n}`)
 })
@@ -105,7 +115,16 @@ test('the markdown copy of the Dogma example says which answer each file shows',
   const md = read('dogma.md')
   assert.match(md, /If you answer 1: \.decisions\/\S+\.yaml\n\n```\n[^`]*value: minus-shipping/)
   assert.match(md, /If you answer 2: \.decisions\/\S+\.yaml\n\n```\n[^`]*value: full/)
+  assert.match(md, /Before you answer, or if you answer 1: src\/refund\.ts/)
   assert.match(md, /If you answer 2: src\/refund\.ts/)
+})
+
+test('the markdown copy keeps code as it is and keeps the next text out of a list', async () => {
+  const { toMarkdown } = await import('../markdown.ts')
+  const code = '- a\n\n- b\n\n\n\nend'
+  assert.equal(toMarkdown(`<pre>${code}</pre>`, 'https://x/'), '```\n' + code + '\n```\n')
+  assert.equal(toMarkdown('<ul><li>x</li></ul><p>- y</p>', 'https://x/'), '- x\n\n\\- y\n')
+  assert.match(read('index.md'), /- You get a written proposal with the price\.\n\n\[Email us\]/)
 })
 
 test('the home page links to Dogma, and the two Dogma pages link to each other', () => {
@@ -114,7 +133,7 @@ test('the home page links to Dogma, and the two Dogma pages link to each other',
   assert.match(read('dogma/details.html'), /href="\/dogma"/)
 })
 
-test('each page preloads only the fonts that it uses', () => {
+test('the Dogma pages preload only their own font, and the home page keeps its fonts', () => {
   const preloads = (file) =>
     [...read(file).matchAll(/<link\s+rel="preload"\s+href="\/fonts\/([^"]+)"/g)].map((m) => m[1])
   assert.deepEqual(preloads('index.html'), ['manrope-var.woff2', 'ibm-plex-sans-var.woff2'])

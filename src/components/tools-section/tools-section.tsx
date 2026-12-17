@@ -85,7 +85,11 @@ function ToolsSection() {
             }
             links={
               <>
-                <a href="/dogma" className="text-secondary underline-offset-4 hover:underline">
+                <a
+                  href="/dogma"
+                  aria-label="Dogma page"
+                  className="text-secondary underline-offset-4 hover:underline"
+                >
                   Page
                 </a>
                 <Out href="https://github.com/atralice/dogma">GitHub</Out>
