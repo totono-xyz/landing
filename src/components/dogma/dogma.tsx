@@ -68,10 +68,13 @@ function paint(text: string) {
 /** A file or a terminal. `<pre>` keeps the lines in the markdown copy of the page too. */
 export function Code({
   name,
+  label,
   lines,
   className,
 }: {
   name: string
+  /** Which state of the example the panel shows, for screen readers and the markdown copy. */
+  label?: string
   lines: Line[]
   className?: string
 }) {
@@ -83,7 +86,10 @@ export function Code({
         className,
       )}
     >
-      <p className="text-dark-body px-[22px] pt-3.5 wrap-anywhere">{name}</p>
+      <p className="text-dark-body px-[22px] pt-3.5 wrap-anywhere">
+        {label && <span className="sr-only">{`${label}: `}</span>}
+        {name}
+      </p>
       <pre
         tabIndex={0}
         className="focus-visible:outline-accent-on-dark grid overflow-x-auto pt-2.5 pb-4 font-mono leading-[1.65] focus-visible:outline-3 focus-visible:-outline-offset-3"

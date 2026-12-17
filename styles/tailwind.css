@@ -178,11 +178,13 @@ html {
   }
 }
 
-/* The two Dogma pages have their own font and a darker code panel. */
+/* The two Dogma pages have their own font and their own code panel color.
+   --fill is the accent under white text: it keeps AA contrast in light and dark mode. */
 .dogma {
   --font-sans: 'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-sans);
   --color-dark: #0f1218;
+  --fill: #2a55e5;
 }
 
 /* Dogma example: the panels, the lines of an answer and the wires.

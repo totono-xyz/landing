@@ -105,6 +105,7 @@ The message has everything you need to decide. Reply with a number and you’re 
 - It builds what it recommends: The code and a test get the decision’s id.
 - It asks you at the end: One question at a time, once the work is done.
 - Your answer becomes the rule: Picked something else? The agent changes the code and the test. Every question gets an answer before the merge.
+
 What you get
 
 ```

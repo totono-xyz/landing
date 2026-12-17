@@ -38,7 +38,7 @@ function Choice({
   return (
     <label className="border-line has-checked:border-accent has-checked:bg-accent/10 has-focus-visible:outline-accent relative grid cursor-pointer grid-cols-[32px_1fr] gap-3.5 rounded-[14px] border-2 p-4 transition-colors has-focus-visible:outline-3 has-focus-visible:outline-offset-3">
       <input type="radio" name="dogma-answer" id={`answer-${n}`} className="peer sr-only" />
-      <span className="bg-background text-on-surface-variant peer-checked:bg-accent grid size-8 place-items-center rounded-full font-mono text-[15px] font-medium transition-colors peer-checked:text-white">
+      <span className="bg-background text-on-surface-variant grid size-8 place-items-center rounded-full font-mono text-[15px] font-medium transition-colors peer-checked:bg-(--fill) peer-checked:text-white">
         {n}
       </span>{' '}
       <span className="flex min-w-0 flex-col gap-[3px]">
@@ -91,7 +91,7 @@ function Says({
 
 function Example() {
   return (
-    <div className="group flex flex-col gap-[18px] [--wire-text:var(--color-on-primary)] [--wire:var(--color-primary)] has-checked:[--wire-text:#fff] has-checked:[--wire:var(--color-accent)] lg:grid lg:grid-cols-[minmax(0,1fr)_132px_minmax(0,1.12fr)] lg:gap-0">
+    <div className="group flex flex-col gap-[18px] [--wire-text:var(--color-on-primary)] [--wire:var(--color-primary)] has-checked:[--wire-text:#fff] has-checked:[--wire:var(--fill)] lg:grid lg:grid-cols-[minmax(0,1fr)_132px_minmax(0,1.12fr)] lg:gap-0">
       <div className={`${CARD} flex flex-col justify-center gap-3.5 p-5 sm:p-7`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-secondary text-base font-semibold">Try it: answer your agent</p>
@@ -146,6 +146,7 @@ function Example() {
         <Node>
           <Code
             className={`${WAITING} h-full`}
+            label="Before you answer"
             name={FILE}
             lines={[
               `id: ${ID}`,
@@ -158,14 +159,21 @@ function Example() {
           />
           <Code
             className={`${ANSWER_1} h-full`}
+            label="If you answer 1"
             name={FILE}
             lines={answer('minus-shipping', '1')}
           />
-          <Code className={`${ANSWER_2} h-full`} name={FILE} lines={answer('full', '2')} />
+          <Code
+            className={`${ANSWER_2} h-full`}
+            label="If you answer 2"
+            name={FILE}
+            lines={answer('full', '2')}
+          />
         </Node>
         <Node>
           <Code
             className={`${NOT_ANSWER_2} h-full`}
+            label="Before you answer, or if you answer 1"
             name="src/refund.ts"
             lines={[
               'export function refundAmount(order: Order) {',
@@ -176,6 +184,7 @@ function Example() {
           />
           <Code
             className={`${ANSWER_2} h-full`}
+            label="If you answer 2"
             name="src/refund.ts"
             lines={[
               { del: KEEP },
@@ -191,7 +200,11 @@ function Example() {
             className={`${CARD} flex h-full min-h-[130px] flex-col justify-center gap-1.5 rounded-[14px] px-6 py-5`}
           >
             <p className="text-muted text-[15px] font-semibold">Agent</p>
-            <Says className={WAITING} title="Refunds are done. I need one answer from you.">
+            <Says
+              className={WAITING}
+              label="Before you answer"
+              title="Refunds are done. I need one answer from you."
+            >
               I went with option 1 so I could keep working.
             </Says>
             <Says

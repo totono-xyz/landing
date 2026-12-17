@@ -92,11 +92,20 @@ test('the markdown of the Dogma pages keeps code fenced, with its line breaks an
   )
 })
 
-test('the Dogma example works with no JavaScript: both answers are in the HTML', () => {
+test('the Dogma example works with no JavaScript: both answers are in the HTML, and CSS picks one', () => {
   const html = read('dogma.html')
   assert.equal(html.match(/<input [^>]*name="dogma-answer"/g).length, 2)
   assert.match(text(html), /If you answer 1: Got it/)
   assert.match(text(html), /If you answer 2: Got it/)
+  for (const n of [1, 2])
+    assert.ok(html.includes(`:has(#answer-${n}:checked)`), `no CSS for answer ${n}`)
+})
+
+test('the markdown copy of the Dogma example says which answer each file shows', () => {
+  const md = read('dogma.md')
+  assert.match(md, /If you answer 1: \.decisions\/\S+\.yaml\n\n```\n[^`]*value: minus-shipping/)
+  assert.match(md, /If you answer 2: \.decisions\/\S+\.yaml\n\n```\n[^`]*value: full/)
+  assert.match(md, /If you answer 2: src\/refund\.ts/)
 })
 
 test('the home page links to Dogma, and the two Dogma pages link to each other', () => {
@@ -127,14 +136,27 @@ test('homepage JSON-LD has an Organization with contactPoint and address', () =>
     /<script type="application\/ld\+json">([\s\S]*?)<\/script>/,
   )?.[1]
   const graph = JSON.parse(json)['@graph']
-  const org = graph.find((n) => n['@type'] === 'Organization' || (Array.isArray(n['@type']) && n['@type'].includes('Organization')))
+  const org = graph.find(
+    (n) =>
+      n['@type'] === 'Organization' ||
+      (Array.isArray(n['@type']) && n['@type'].includes('Organization')),
+  )
   assert.equal(org.url, 'https://totono.xyz/')
-  assert.ok(Array.isArray(org['@type']) && org['@type'].includes('ProfessionalService'), 'should include ProfessionalService type')
+  assert.ok(
+    Array.isArray(org['@type']) && org['@type'].includes('ProfessionalService'),
+    'should include ProfessionalService type',
+  )
   assert.equal(org.contactPoint['@type'], 'ContactPoint')
   assert.ok(org.contactPoint.email && org.contactPoint.contactType)
   assert.equal(org.founder.name, 'Antonio Tralice')
-  assert.ok(org.founder.sameAs.includes('https://github.com/atralice'), 'founder should have GitHub sameAs')
-  assert.ok(org.founder.sameAs.includes('https://www.linkedin.com/in/antoniotralice'), 'founder should have LinkedIn sameAs')
+  assert.ok(
+    org.founder.sameAs.includes('https://github.com/atralice'),
+    'founder should have GitHub sameAs',
+  )
+  assert.ok(
+    org.founder.sameAs.includes('https://www.linkedin.com/in/antoniotralice'),
+    'founder should have LinkedIn sameAs',
+  )
   assert.ok(org.makesOffer.length >= 4 && org.knowsAbout.length >= 4)
   assert.equal(org.address['@type'], 'PostalAddress')
   assert.ok(org.address.addressCountry)
@@ -196,14 +218,19 @@ test('FAQ page has FAQPage JSON-LD schema with questions', () => {
   const html = read('faq.html')
   const matches = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)
   assert.ok(matches && matches.length > 0, 'FAQ page should have JSON-LD')
-  const faqSchema = matches.map(m => {
-    const json = m.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1]
-    return json ? JSON.parse(json) : null
-  }).find(s => s && s['@type'] === 'FAQPage')
+  const faqSchema = matches
+    .map((m) => {
+      const json = m.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1]
+      return json ? JSON.parse(json) : null
+    })
+    .find((s) => s && s['@type'] === 'FAQPage')
   assert.ok(faqSchema, 'should have FAQPage schema')
   assert.equal(faqSchema['@type'], 'FAQPage')
   assert.ok(Array.isArray(faqSchema.mainEntity), 'FAQPage should have mainEntity array')
-  assert.ok(faqSchema.mainEntity.length >= 5, `should have at least 5 questions, got ${faqSchema.mainEntity.length}`)
+  assert.ok(
+    faqSchema.mainEntity.length >= 5,
+    `should have at least 5 questions, got ${faqSchema.mainEntity.length}`,
+  )
   for (const item of faqSchema.mainEntity) {
     assert.equal(item['@type'], 'Question')
     assert.ok(item.name, 'each question should have a name')

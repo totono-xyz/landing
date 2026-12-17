@@ -62,7 +62,8 @@ export function toMarkdown(html: string, base: string): string {
       (_, href, t) => `[${inner(t)}](${new URL(href, base)})`,
     )
     .replace(/<(h1|h2|h3|p|li|dt|dd)\b[^>]*>([\s\S]*?)<\/\1>/g, (_, tag, t) => block[tag](inner(t)))
-    .replace(/<\/(ul|dl|section|span|div)>/g, '\n')
+    .replace(/<\/(ol|ul|dl|section|div)>/g, '\n\n')
+    .replace(/<\/span>/g, '\n')
     .replace(/<[^>]+>/g, '')
   return (
     decode(md)
@@ -71,6 +72,8 @@ export function toMarkdown(html: string, base: string): string {
       .join('\n')
       .replace(/\s*\u0000(\d+)\u0000\s*/g, (_, i) => `\n\n\`\`\`\n${code[Number(i)]}\n\`\`\`\n\n`)
       .replace(/\n{3,}/g, '\n\n')
+      // A list stays tight: a block that ends inside a list item leaves no blank line before the next item.
+      .replace(/^(- .*)\n\n(?=- )/gm, '$1\n')
       .trim() + '\n'
   )
 }

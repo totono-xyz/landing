@@ -9,6 +9,7 @@ npx skills add atralice/dogma --skill decisions
 ```
 
 [Dogma on GitHub](https://github.com/atralice/dogma)
+
 No package, no app. Just files in your repo.
 
 Try it: answer your agent
@@ -28,7 +29,7 @@ Same order: they get $40.
 
 I’d go with 1. The shop already paid the carrier and can’t get that money back.
 
-.decisions/7c1f0c0e-….yaml
+Before you answer: .decisions/7c1f0c0e-….yaml
 
 ```
 id: D-7c1f-1
@@ -39,7 +40,7 @@ proposed:
 # no answer yet, so not a rule
 ```
 
-.decisions/7c1f0c0e-….yaml
+If you answer 1: .decisions/7c1f0c0e-….yaml
 
 ```
   options: # no change
@@ -50,7 +51,7 @@ proposed:
 +   said: "1"
 ```
 
-.decisions/7c1f0c0e-….yaml
+If you answer 2: .decisions/7c1f0c0e-….yaml
 
 ```
   options: # no change
@@ -61,7 +62,7 @@ proposed:
 +   said: "2"
 ```
 
-src/refund.ts
+Before you answer, or if you answer 1: src/refund.ts
 
 ```
 export function refundAmount(order: Order) {
@@ -70,7 +71,7 @@ export function refundAmount(order: Order) {
 }
 ```
 
-src/refund.ts
+If you answer 2: src/refund.ts
 
 ```
 -   // A refund keeps the shipping cost (D-7c1f-1)
@@ -81,7 +82,7 @@ src/refund.ts
 
 Agent
 
-Refunds are done. I need one answer from you.
+Before you answer: Refunds are done. I need one answer from you.
 
 I went with option 1 so I could keep working.
 
