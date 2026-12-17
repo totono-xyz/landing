@@ -94,7 +94,12 @@ test('the markdown of the Dogma pages keeps code fenced, with its line breaks an
 
 test('the Dogma example works with no JavaScript: each panel shows only in the state that its label names', () => {
   const html = read('dogma.html')
-  assert.equal(html.match(/<input [^>]*name="dogma-answer"/g).length, 2)
+  const example = html.slice(html.indexOf('class="group '))
+  for (const n of [1, 2])
+    assert.match(
+      example,
+      new RegExp(`<input type="radio" id="answer-${n}"[^>]*name="dogma-answer"`),
+    )
   const shows = {
     'Before you answer': ['group-has-[:checked]:hidden'],
     'Before you answer, or if you answer 1': ['group-has-[#answer-2:checked]:hidden'],
@@ -102,13 +107,15 @@ test('the Dogma example works with no JavaScript: each panel shows only in the s
     'If you answer 2': ['hidden', 'group-has-[#answer-2:checked]:block'],
   }
   const panels = [
-    ...html.matchAll(/class="([^"]*)"[^>]*><p[^>]*><span class="sr-only">([^<]*): <\/span>/g),
+    ...example.matchAll(/class="([^"]*)"[^>]*><p[^>]*><span class="sr-only">([^<]*): <\/span>/g),
   ]
   assert.equal(panels.length, 8)
-  for (const [, cls, label] of panels)
-    for (const want of shows[label]) assert.ok(cls.split(' ').includes(want), `${label}: ${want}`)
-  for (const n of [1, 2])
-    assert.ok(html.includes(`:has(#answer-${n}:checked)`), `no CSS for answer ${n}`)
+  for (const [, cls, label] of panels) {
+    const state = cls.split(' ').filter((c) => c === 'hidden' || c.startsWith('group-has-'))
+    assert.deepEqual(state.sort(), [...shows[label]].sort(), label)
+  }
+  for (const has of [':has(:checked)', ':has(#answer-1:checked)', ':has(#answer-2:checked)'])
+    assert.ok(html.includes(has), `no CSS for ${has}`)
 })
 
 test('the markdown copy of the Dogma example says which answer each file shows', () => {
@@ -124,6 +131,8 @@ test('the markdown copy keeps code as it is and keeps the next text out of a lis
   const code = '- a\n\n- b\n\n\n\nend'
   assert.equal(toMarkdown(`<pre>${code}</pre>`, 'https://x/'), '```\n' + code + '\n```\n')
   assert.equal(toMarkdown('<ul><li>x</li></ul><p>- y</p>', 'https://x/'), '- x\n\n\\- y\n')
+  const dl = '<dl><div><dt>a</dt><dd>b</dd></div><div><dt>c</dt><dd>d</dd></div></dl>'
+  assert.equal(toMarkdown(dl, 'https://x/'), '- **a**: b\n- **c**: d\n')
   assert.match(read('index.md'), /- You get a written proposal with the price\.\n\n\[Email us\]/)
 })
 

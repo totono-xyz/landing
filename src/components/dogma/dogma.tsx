@@ -103,7 +103,8 @@ export function Code({
               <span
                 style={add || del ? { animationDelay: `${i * 0.07}s` } : undefined}
                 className={cn(
-                  'block min-w-max px-[22px]',
+                  // An empty line keeps the height of one line.
+                  'block min-h-[1lh] min-w-max px-[22px]',
                   (add || del) && 'motion-safe:animate-row',
                   add && 'bg-ok-on-dark/16',
                   del && 'bg-[rgba(255,120,108,0.17)] text-[#ffb3ab]',
