@@ -25,8 +25,8 @@ export default function AboutPage() {
           skills like dependencies. One library, per-repo installs, and every agent sees them.
         </li>
         <li>
-          AppMap: a pattern and one skill to build an app from recorded product decisions. Agents
-          propose, a person answers, and the code names the decision it follows. Not public yet.
+          <a href="/dogma">Dogma</a>: a pattern and one skill to build an app from recorded product
+          decisions. Agents propose, a person answers, and the code names the decision it follows.
         </li>
       </ul>
       <p>They work with Claude Code, Codex, Cursor, Grok and other agents.</p>

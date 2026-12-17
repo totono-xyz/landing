@@ -76,17 +76,24 @@ function ToolsSection() {
           <Tool
             benefit="Every business decision is written down, and the code points to it."
             body="Agents do not guess quietly. They propose, build and ask. Your answer becomes a rule that you can read later."
-            name="AppMap"
+            name="Dogma"
             detail={
               <>
                 A pattern and one skill. Decisions are plain files in the repo; code names them, as
-                in <code className="font-mono text-[0.92em]">(D-12)</code>. Not public yet.
+                in <code className="font-mono text-[0.92em]">(D-12)</code>.
               </>
             }
             links={
-              <a href="#contact" className="text-secondary underline-offset-4 hover:underline">
-                Ask for access
-              </a>
+              <>
+                <a
+                  href="/dogma"
+                  aria-label="Dogma page"
+                  className="text-secondary underline-offset-4 hover:underline"
+                >
+                  Page
+                </a>
+                <Out href="https://github.com/atralice/dogma">GitHub</Out>
+              </>
             }
           />
         </div>

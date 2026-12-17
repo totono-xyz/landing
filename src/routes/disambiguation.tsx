@@ -32,7 +32,7 @@ export default function DisambiguationPage() {
         </li>
         <li>
           Product: engineers in Argentina working with a fleet of agents on your codebase, plus AI
-          tools for engineers (skilllib and AppMap), built by Antonio Tralice.
+          tools for engineers (skilllib and Dogma), built by Antonio Tralice.
         </li>
       </ul>
 

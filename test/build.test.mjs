@@ -20,6 +20,9 @@ const pages = {
   'privacy.html': '/privacy',
   'faq.html': '/faq',
   'disambiguation.html': '/disambiguation',
+  'dogma.html': '/dogma',
+  'dogma/details.html': '/dogma/details',
+  'nearshore-ai-software-development.html': '/nearshore-ai-software-development',
 }
 
 for (const [file, route] of Object.entries(pages)) {
@@ -65,9 +68,109 @@ test('home, about and llms.txt all say "agentic software factory" so agents can 
 })
 
 test('nested copies match the flat pages so /about and /about/ serve the same HTML', () => {
-  for (const route of ['about', 'contact', 'privacy', 'faq', 'disambiguation']) {
+  for (const route of [
+    'about',
+    'contact',
+    'privacy',
+    'faq',
+    'disambiguation',
+    'dogma',
+    'dogma/details',
+  ]) {
     assert.equal(read(`${route}/index.html`), read(`${route}.html`))
   }
+})
+
+// The site of Totono has a page for Dogma (D-648b-1 in github.com/atralice/dogma).
+test('the markdown of the Dogma pages keeps code fenced, with its line breaks and its indentation', () => {
+  const md = read('dogma.md')
+  assert.match(md, /```\nnpx skills add atralice\/dogma --skill decisions\n```/)
+  assert.match(md, /\n\+   return order\.total;\n```/, 'a diff line keeps its sign')
+  assert.match(
+    read('dogma/details.md'),
+    /```\nuid: 7c1f0c0e-[\s\S]*?\n  minus-shipping:\n    is: The price without the shipping cost\.\n[\s\S]*?\n```/,
+  )
+})
+
+/** The declarations of the inlined CSS rule that styles the class `cls`, or '' if there is none. */
+const rule = (html, cls) => {
+  const sel = '.' + cls.replace(/[[\]#:]/g, '\\$&')
+  const css = html.match(/<style[^>]*>[\s\S]*?<\/style>/g).join('')
+  for (const [, selectors, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g))
+    if (selectors.split(',').some((s) => s.trim() === sel || s.trim().startsWith(`${sel}:`)))
+      return body
+  return ''
+}
+
+test('the Dogma example works with no JavaScript: each panel shows only in the state that its label names', () => {
+  const html = read('dogma.html')
+  const example = html.slice(html.indexOf('class="group '))
+  for (const n of [1, 2])
+    assert.match(
+      example,
+      new RegExp(`<input type="radio" id="answer-${n}"[^>]*name="dogma-answer"`),
+    )
+  const shows = {
+    'Before you answer': ['group-has-[:checked]:hidden'],
+    'Before you answer, or if you answer 1': ['group-has-[#answer-2:checked]:hidden'],
+    'If you answer 1': ['hidden', 'group-has-[#answer-1:checked]:block'],
+    'If you answer 2': ['hidden', 'group-has-[#answer-2:checked]:block'],
+  }
+  const panels = [
+    ...example.matchAll(/class="([^"]*)"[^>]*><p[^>]*><span class="sr-only">([^<]*): <\/span>/g),
+  ]
+  assert.equal(panels.length, 8)
+  for (const [, cls, label] of panels) {
+    const state = cls.split(' ').filter((c) => c === 'hidden' || c.startsWith('group-has-'))
+    assert.deepEqual(state.sort(), [...shows[label]].sort(), label)
+  }
+  // Each state class has its own rule in the inlined CSS.
+  for (const [cls, display] of [
+    ['hidden', 'none'],
+    ['group-has-[:checked]:hidden', 'none'],
+    ['group-has-[#answer-2:checked]:hidden', 'none'],
+    ['group-has-[#answer-1:checked]:block', 'block'],
+    ['group-has-[#answer-2:checked]:block', 'block'],
+  ])
+    assert.match(rule(html, cls), new RegExp(`display:${display}`), cls)
+})
+
+test('the markdown copy of the Dogma example says which answer each file shows', () => {
+  const md = read('dogma.md')
+  assert.match(md, /If you answer 1: \.decisions\/\S+\.yaml\n\n```\n[^`]*value: minus-shipping/)
+  assert.match(md, /If you answer 2: \.decisions\/\S+\.yaml\n\n```\n[^`]*value: full/)
+  assert.match(md, /Before you answer, or if you answer 1: src\/refund\.ts/)
+  assert.match(md, /If you answer 2: src\/refund\.ts/)
+})
+
+test('the markdown copy keeps code as it is and keeps the next text out of a list', async () => {
+  const { toMarkdown } = await import('../markdown.ts')
+  const code = '- a\n\n- b\n\n\n\nend'
+  assert.equal(toMarkdown(`<pre>${code}</pre>`, 'https://x/'), '```\n' + code + '\n```\n')
+  assert.equal(toMarkdown('<ul><li>x</li></ul><p>- y</p>', 'https://x/'), '- x\n\n\\- y\n')
+  const dl = '<dl><div><dt>a</dt><dd>b</dd></div><div><dt>c</dt><dd>d</dd></div></dl>'
+  assert.equal(toMarkdown(dl, 'https://x/'), '- **a**: b\n- **c**: d\n')
+  assert.match(read('index.md'), /- You get a written proposal with the price\.\n\n\[Email us\]/)
+})
+
+test('an empty line in a code panel keeps the height of one line', () => {
+  const html = read('dogma/details.html')
+  assert.equal(html.match(/<span class="block min-h-\[1lh\][^"]*"><\/span>/g).length, 2)
+  assert.match(rule(html, 'min-h-[1lh]'), /min-height:1lh/)
+})
+
+test('the home page links to Dogma, and the two Dogma pages link to each other', () => {
+  assert.match(read('index.html'), /href="\/dogma"/)
+  assert.match(read('dogma.html'), /href="\/dogma\/details"/)
+  assert.match(read('dogma/details.html'), /href="\/dogma"/)
+})
+
+test('the Dogma pages preload only their own font, and the home page keeps its fonts', () => {
+  const preloads = (file) =>
+    [...read(file).matchAll(/<link\s+rel="preload"\s+href="\/fonts\/([^"]+)"/g)].map((m) => m[1])
+  assert.deepEqual(preloads('index.html'), ['manrope-var.woff2', 'ibm-plex-sans-var.woff2'])
+  for (const file of ['dogma.html', 'dogma/details.html'])
+    assert.deepEqual(preloads(file), ['atkinson-hyperlegible-next-var.woff2'], file)
 })
 
 test('404.html points agents at home, sitemap and llms.txt and is noindex', () => {
@@ -84,14 +187,27 @@ test('homepage JSON-LD has an Organization with contactPoint and address', () =>
     /<script type="application\/ld\+json">([\s\S]*?)<\/script>/,
   )?.[1]
   const graph = JSON.parse(json)['@graph']
-  const org = graph.find((n) => n['@type'] === 'Organization' || (Array.isArray(n['@type']) && n['@type'].includes('Organization')))
+  const org = graph.find(
+    (n) =>
+      n['@type'] === 'Organization' ||
+      (Array.isArray(n['@type']) && n['@type'].includes('Organization')),
+  )
   assert.equal(org.url, 'https://totono.xyz/')
-  assert.ok(Array.isArray(org['@type']) && org['@type'].includes('ProfessionalService'), 'should include ProfessionalService type')
+  assert.ok(
+    Array.isArray(org['@type']) && org['@type'].includes('ProfessionalService'),
+    'should include ProfessionalService type',
+  )
   assert.equal(org.contactPoint['@type'], 'ContactPoint')
   assert.ok(org.contactPoint.email && org.contactPoint.contactType)
   assert.equal(org.founder.name, 'Antonio Tralice')
-  assert.ok(org.founder.sameAs.includes('https://github.com/atralice'), 'founder should have GitHub sameAs')
-  assert.ok(org.founder.sameAs.includes('https://www.linkedin.com/in/antoniotralice'), 'founder should have LinkedIn sameAs')
+  assert.ok(
+    org.founder.sameAs.includes('https://github.com/atralice'),
+    'founder should have GitHub sameAs',
+  )
+  assert.ok(
+    org.founder.sameAs.includes('https://www.linkedin.com/in/antoniotralice'),
+    'founder should have LinkedIn sameAs',
+  )
   assert.ok(org.makesOffer.length >= 4 && org.knowsAbout.length >= 4)
   assert.equal(org.address['@type'], 'PostalAddress')
   assert.ok(org.address.addressCountry)
@@ -153,14 +269,19 @@ test('FAQ page has FAQPage JSON-LD schema with questions', () => {
   const html = read('faq.html')
   const matches = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)
   assert.ok(matches && matches.length > 0, 'FAQ page should have JSON-LD')
-  const faqSchema = matches.map(m => {
-    const json = m.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1]
-    return json ? JSON.parse(json) : null
-  }).find(s => s && s['@type'] === 'FAQPage')
+  const faqSchema = matches
+    .map((m) => {
+      const json = m.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1]
+      return json ? JSON.parse(json) : null
+    })
+    .find((s) => s && s['@type'] === 'FAQPage')
   assert.ok(faqSchema, 'should have FAQPage schema')
   assert.equal(faqSchema['@type'], 'FAQPage')
   assert.ok(Array.isArray(faqSchema.mainEntity), 'FAQPage should have mainEntity array')
-  assert.ok(faqSchema.mainEntity.length >= 5, `should have at least 5 questions, got ${faqSchema.mainEntity.length}`)
+  assert.ok(
+    faqSchema.mainEntity.length >= 5,
+    `should have at least 5 questions, got ${faqSchema.mainEntity.length}`,
+  )
   for (const item of faqSchema.mainEntity) {
     assert.equal(item['@type'], 'Question')
     assert.ok(item.name, 'each question should have a name')

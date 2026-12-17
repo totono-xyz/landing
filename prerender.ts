@@ -3,70 +3,12 @@ import path from 'path'
 import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
 import { createServer, type Plugin } from 'vite'
+import { toMarkdown } from './markdown'
 
 const OUT = path.resolve(__dirname, 'dist')
 
 const setMeta = (html: string, selector: string, value: string) =>
   html.replace(new RegExp(`(<meta ${selector} content=")[^"]*(")`), `$1${value}$2`)
-
-const decode = (s: string) =>
-  s
-    .replace(/&#x27;/g, "'")
-    .replace(/&quot;/g, '"')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&nbsp;| /g, ' ')
-    .replace(/&amp;/g, '&')
-
-/** Removes every `aria-hidden="true"` element and its subtree (decorative marquee, icon ligatures). */
-function dropHidden(html: string): string {
-  const open = html.match(/<([a-z0-9]+) aria-hidden="true"/)
-  if (!open || open.index === undefined) return html
-  const tag = open[1]
-  let depth = 0
-  for (const m of html.slice(open.index).matchAll(new RegExp(`<${tag}\\b|</${tag}>`, 'g'))) {
-    depth += m[0].startsWith('</') ? -1 : 1
-    if (depth === 0) {
-      const end = open.index + (m.index as number) + m[0].length
-      return dropHidden(html.slice(0, open.index) + html.slice(end))
-    }
-  }
-  return html
-}
-
-/** Converts the small HTML vocabulary our pages use (headings, paragraphs, lists, links) to markdown. */
-export function toMarkdown(html: string, base: string): string {
-  const inner = (s: string) =>
-    s
-      .replace(/<[^>]+>/g, '')
-      .replace(/\s+/g, ' ')
-      .trim()
-  const block: Record<string, (t: string) => string> = {
-    h1: (t) => `# ${t}\n\n`,
-    h2: (t) => `## ${t}\n\n`,
-    h3: (t) => `### ${t}\n\n`,
-    p: (t) => `${t}\n\n`,
-    li: (t) => `- ${t}\n`,
-    dt: (t) => `- **${t}**: `,
-    dd: (t) => t,
-  }
-  const md = dropHidden(html)
-    .replace(
-      /<a [^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g,
-      (_, href, t) => `[${inner(t)}](${new URL(href, base)})`,
-    )
-    .replace(/<(h1|h2|h3|p|li|dt|dd)\b[^>]*>([\s\S]*?)<\/\1>/g, (_, tag, t) => block[tag](inner(t)))
-    .replace(/<\/(ul|dl|section|span|div)>/g, '\n')
-    .replace(/<[^>]+>/g, '')
-  return (
-    decode(md)
-      .split('\n')
-      .map((line) => line.trim())
-      .join('\n')
-      .replace(/\n{3,}/g, '\n\n')
-      .trim() + '\n'
-  )
-}
 
 /** Renders every route into static HTML (plus a markdown sibling); production pages ship no JavaScript bundle. */
 export function prerender(): Plugin {
@@ -100,7 +42,7 @@ export function prerender(): Plugin {
         const render = (
           route: string,
           name: string,
-          { title, description }: { title: string; description: string },
+          { title, description, font }: { title: string; description: string; font?: string },
         ) => {
           const url = SITE_URL + route
           const body = renderToString(createElement(App, { path: route }))
@@ -112,6 +54,14 @@ export function prerender(): Plugin {
               /(<link rel="alternate" type="text\/markdown" href=")[^"]*(")/,
               `$1${SITE_URL}/${name}.md$2`,
             )
+          if (font) {
+            html = html
+              .replace(/\s*<link\s+rel="preload"[^>]*>/g, '')
+              .replace(
+                '</title>',
+                `</title>\n    <link rel="preload" href="${font}" as="font" type="font/woff2" crossorigin />`,
+              )
+          }
           html = setMeta(html, 'name="description"', description)
           html = setMeta(html, 'property="og:url"', url)
           html = setMeta(html, 'property="og:title"', title)

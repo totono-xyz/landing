@@ -9,11 +9,11 @@ A nearshore agentic software factory: engineers in Argentina working with a flee
 
 ## Which tools do you build?
 
-skilllib, an open-source tool to manage agent skills like dependencies, and AppMap, a pattern and one skill to build an app from recorded product decisions. Antonio Tralice builds both, and the factory uses them every day.
+skilllib, an open-source tool to manage agent skills like dependencies, and Dogma, a pattern and one skill to build an app from recorded product decisions. Antonio Tralice builds both, and the factory uses them every day.
 
 ## Can I use the tools without hiring you?
 
-Yes. skilllib is open source on GitHub and npm. AppMap is not public yet; ask for access.
+Yes. skilllib is open source on GitHub and npm. Dogma is public on GitHub, and one command installs its skill.
 
 ## Which agents do you work with?
 
