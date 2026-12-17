@@ -7,6 +7,7 @@ Our engineers in Argentina run AI coding agents on your code and check every cha
 [Email us](mailto:toni.tralice@totono.xyz)
 
 [How price works](https://totono.xyz/#price)
+
 The founder replies within two business days. The first call and the written proposal are free.
 
 - Engineers in Argentina
@@ -34,6 +35,7 @@ Now it is a rule. Only a person can answer, and the code points to the decision:
 // Refund keeps the shipping cost (D-12)
 
 Example. Agents make their best call, build it and ask. You give the answer, and it stays in your project.
+
 Works with the AI tools your team uses
 - [Claude Code](https://claude.com/product/claude-code)
 - [Codex](https://openai.com/codex/)
@@ -50,6 +52,7 @@ Every project gets its own written proposal. It is free, and nothing starts unti
 - Get a written price: Scope, timeline and price, in writing. The proposal is free, and you decide before any work starts.
 - We connect to your tools: We get access to your code and the tools your team uses. Work starts in days.For engineers: Repo, CI, issue tracker, deploys.
 - You get checked work: AI agents build. An engineer checks every change. You answer the product questions.For engineers: Delivered as reviewed pull requests.
+
 ### Why it costs less
 
 Less than a US agency or an in-house team, for two plain reasons.
@@ -85,9 +88,9 @@ skilllib · Open source (MIT). Agent skills managed like dependencies, pinned pe
 
 Agents do not guess quietly. They propose, build and ask. Your answer becomes a rule that you can read later.
 
-AppMap · A pattern and one skill. Decisions are plain files in the repo; code names them, as in (D-12). Not public yet.
+Dogma · A pattern and one skill. Decisions are plain files in the repo; code names them, as in (D-12).
 
-[Ask for access](https://totono.xyz/#contact)
+[Page](https://totono.xyz/dogma)[GitHub](https://github.com/atralice/dogma)
 
 One email to start
 ## Tell us what you want built.
@@ -95,4 +98,5 @@ One email to start
 - We reply within two business days.
 - You get a free call.
 - You get a written proposal with the price.
+
 [Email us](mailto:toni.tralice@totono.xyz)toni.tralice@totono.xyz
