@@ -10,6 +10,7 @@ const NEW_UID = 'a41c52d7-6b1e-4f0a-8c3d-5e9b7a2f1d60'
 const DECISION = `uid: ${UID}
 id: ${ID}
 title: What a refund gives back
+scope: refunds
 question: A customer cancels an order after it ships.
   What does the customer get back?
 proposed:
@@ -63,6 +64,7 @@ const RULES = [
 
 const FIELDS = [
   ['id', 'The short name you’ll see in the code and the tests.'],
+  ['scope', 'The part of your product it’s about. It tells the agent which files to read.'],
   ['proposed', 'What the agent recommends, and why. This is what it builds.'],
   ['verify', 'How you’ll know it was the right answer.'],
   ['options', 'Every option, with the upside, the risk, an example and how hard it is to undo.'],
@@ -83,6 +85,13 @@ const STEPS = [
   ],
 ]
 const ASKS = 3
+
+const LIST = [
+  'all | D-3be0-1 | What language the app uses | english',
+  `refunds | ${ID} | What a refund gives back | minus-shipping`,
+  'refunds | D-9a3e-2 | How long a return can take | 30-days',
+  'sign-in | D-c20f-1 | How a customer signs in | email-link',
+]
 
 function Part({
   id,
@@ -268,17 +277,43 @@ export default function DogmaDetailsRoute() {
                 you answer it, the old file moves to <Name>.decisions/replaced/</Name>.
               </p>
               <p>Agents follow the new rule. The old one is there if you ever wonder why.</p>
+              <p>
+                Same thing when a rule grows. Say you start refunding the tax too: the new decision
+                has the whole rule, so your agent never has to piece it together from two files.
+              </p>
             </>
           }
         >
           <Code
             name={`.decisions/${NEW_UID}.yaml`}
-            lines={[`uid: ${NEW_UID}`, 'id: D-a41c-1', `supersedes: ${UID}`]}
+            lines={[
+              `uid: ${NEW_UID}`,
+              'id: D-a41c-1',
+              'title: What a refund gives back',
+              'scope: refunds',
+              `supersedes: ${UID}`,
+            ]}
           />
           <Code
             name={`.decisions/replaced/${UID}.yaml`}
             lines={[`replaced_by: ${NEW_UID} # D-a41c-1`, `uid: ${UID}`, `id: ${ID}`]}
           />
+        </Part>
+
+        <Part
+          id="scope"
+          title="When you have hundreds"
+          text={
+            <>
+              <p>
+                Your agent doesn’t read them all. It looks at the list, then opens the ones in its
+                scope and the few that apply everywhere.
+              </p>
+              <p>Working on refunds? It skips the files about sign-in.</p>
+            </>
+          }
+        >
+          <Code name="What your agent sees first" lines={LIST} />
         </Part>
 
         <Part

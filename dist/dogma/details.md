@@ -22,6 +22,7 @@ These are the four rules that matter most.
 Each decision is one YAML file in .decisions/. It lives in your repo, next to the code it describes.
 
 - **id**: The short name you’ll see in the code and the tests.
+- **scope**: The part of your product it’s about. It tells the agent which files to read.
 - **proposed**: What the agent recommends, and why. This is what it builds.
 - **verify**: How you’ll know it was the right answer.
 - **options**: Every option, with the upside, the risk, an example and how hard it is to undo.
@@ -33,6 +34,7 @@ Each decision is one YAML file in .decisions/. It lives in your repo, next to th
 uid: 7c1f0c0e-3f0a-4a57-9b0e-2f6f1f0c9a11
 id: D-7c1f-1
 title: What a refund gives back
+scope: refunds
 question: A customer cancels an order after it ships.
   What does the customer get back?
 proposed:
@@ -132,11 +134,15 @@ The old answer stays as it was. You make a new decision that replaces it, and on
 
 Agents follow the new rule. The old one is there if you ever wonder why.
 
+Same thing when a rule grows. Say you start refunding the tax too: the new decision has the whole rule, so your agent never has to piece it together from two files.
+
 .decisions/a41c52d7-6b1e-4f0a-8c3d-5e9b7a2f1d60.yaml
 
 ```
 uid: a41c52d7-6b1e-4f0a-8c3d-5e9b7a2f1d60
 id: D-a41c-1
+title: What a refund gives back
+scope: refunds
 supersedes: 7c1f0c0e-3f0a-4a57-9b0e-2f6f1f0c9a11
 ```
 
@@ -146,6 +152,21 @@ supersedes: 7c1f0c0e-3f0a-4a57-9b0e-2f6f1f0c9a11
 replaced_by: a41c52d7-6b1e-4f0a-8c3d-5e9b7a2f1d60 # D-a41c-1
 uid: 7c1f0c0e-3f0a-4a57-9b0e-2f6f1f0c9a11
 id: D-7c1f-1
+```
+
+## When you have hundreds
+
+Your agent doesn’t read them all. It looks at the list, then opens the ones in its scope and the few that apply everywhere.
+
+Working on refunds? It skips the files about sign-in.
+
+What your agent sees first
+
+```
+all | D-3be0-1 | What language the app uses | english
+refunds | D-7c1f-1 | What a refund gives back | minus-shipping
+refunds | D-9a3e-2 | How long a return can take | 30-days
+sign-in | D-c20f-1 | How a customer signs in | email-link
 ```
 
 ## Set it up
