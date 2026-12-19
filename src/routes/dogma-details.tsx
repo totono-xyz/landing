@@ -89,7 +89,7 @@ const ASKS = 3
 const LIST = [
   'all | D-3be0-1 | What language the app uses | english',
   `refunds | ${ID} | What a refund gives back | minus-shipping`,
-  'refunds | D-9a3e-2 | How long a customer has to return an item | 30-days',
+  'refunds | D-9a3e-2 | How long a return can take | 30-days',
   'sign-in | D-c20f-1 | How a customer signs in | email-link',
 ]
 
@@ -286,7 +286,13 @@ export default function DogmaDetailsRoute() {
         >
           <Code
             name={`.decisions/${NEW_UID}.yaml`}
-            lines={[`uid: ${NEW_UID}`, 'id: D-a41c-1', `supersedes: ${UID}`]}
+            lines={[
+              `uid: ${NEW_UID}`,
+              'id: D-a41c-1',
+              'title: What a refund gives back',
+              'scope: refunds',
+              `supersedes: ${UID}`,
+            ]}
           />
           <Code
             name={`.decisions/replaced/${UID}.yaml`}

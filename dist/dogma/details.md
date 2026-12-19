@@ -141,6 +141,8 @@ Same thing when a rule grows. Say you start refunding the tax too: the new decis
 ```
 uid: a41c52d7-6b1e-4f0a-8c3d-5e9b7a2f1d60
 id: D-a41c-1
+title: What a refund gives back
+scope: refunds
 supersedes: 7c1f0c0e-3f0a-4a57-9b0e-2f6f1f0c9a11
 ```
 
@@ -163,7 +165,7 @@ What your agent sees first
 ```
 all | D-3be0-1 | What language the app uses | english
 refunds | D-7c1f-1 | What a refund gives back | minus-shipping
-refunds | D-9a3e-2 | How long a customer has to return an item | 30-days
+refunds | D-9a3e-2 | How long a return can take | 30-days
 sign-in | D-c20f-1 | How a customer signs in | email-link
 ```
 
