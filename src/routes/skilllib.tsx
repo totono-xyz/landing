@@ -1,21 +1,13 @@
 import {
-  AFTER,
-  ANSWER_1,
-  ANSWER_2,
-  AgentSays,
-  BEFORE,
   BUTTON,
+  CARD,
   Code,
   DarkBand,
-  Example,
   NOTE,
-  Node,
   Part,
   ProductHero,
   ProductPage,
   RULED,
-  Step,
-  WAITING,
   Who,
 } from '@/components/product'
 
@@ -24,83 +16,116 @@ import {
 
 const REPO = 'https://github.com/atralice/skillLib'
 const NPM = 'https://www.npmjs.com/package/skilllib'
-const SKILL = 'stripe'
 
-function GlobalSkill() {
+const REPOS = ['shop', 'billing', 'infra', 'blog']
+
+/** An example, not live data: each skill, its version, and the repos that use it. */
+const SKILLS: [name: string, version: number, repos: string[]][] = [
+  ['stripe', 2, ['shop', 'billing']],
+  ['deploy', 3, ['shop', 'billing', 'infra']],
+  ['terraform', 1, ['infra']],
+  ['react-patterns', 1, ['shop', 'blog']],
+  ['writing', 2, ['blog']],
+]
+
+const used = SKILLS.reduce((sum, [, , repos]) => sum + repos.length, 0)
+const all = SKILLS.length * REPOS.length
+
+// Pages ship no JavaScript: a radio input selects the state, and CSS shows it.
+const WITH = 'group-has-[#all-global:checked]:hidden'
+const WITHOUT = 'hidden group-has-[#all-global:checked]:block'
+const ROW =
+  'grid grid-cols-4 items-center gap-x-1.5 gap-y-2 sm:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))] sm:gap-x-2.5'
+const TILE =
+  'grid h-11 place-items-center rounded-[10px] text-[13px] font-semibold transition-colors duration-300 sm:h-12 sm:text-base'
+
+function Mode({ id, checked, children }: { id: string; checked?: boolean; children: string }) {
   return (
-    <Example
-      name="skilllib-answer"
-      question="Your Stripe skill loads in every repo, in every session. Where should it load?"
-      choices={[
-        {
-          title: 'Only in the repos that need it',
-          example: 'You take payments in shop and billing.',
-          recommended: true,
-        },
-        { title: 'In every repo, on purpose', example: 'skilllib stops warning you about it.' },
-      ]}
-      note="I’d go with 1. You only use it in shop and billing, and it costs context everywhere else."
-      done="Done"
-      link={SKILL}
-    >
-      <Node>
-        <Code
-          className={`${WAITING} h-full`}
-          label="Before you answer"
-          name="Your agent runs"
-          lines={['$ skilllib global', '⚠ stripe', '', '1 not reviewed.']}
-        />
-        <Code
-          className={`${ANSWER_1} h-full`}
-          label="If you answer 1"
-          name="Your agent runs"
-          lines={[
-            '$ skilllib global move stripe --to shop,billing',
-            '✓ stripe now loads only in shop, billing',
-          ]}
-        />
-        <Code
-          className={`${ANSWER_2} h-full`}
-          label="If you answer 2"
-          name="Your agent runs"
-          lines={['$ skilllib global keep stripe', '✓ Keeping stripe global on purpose']}
-        />
-      </Node>
-      <Node>
-        <Code
-          className={`${WAITING} h-full`}
-          label="Before you answer"
-          name="Repos that load the skill"
-          lines={['shop', 'billing', 'infra', 'blog']}
-        />
-        <Code
-          className={`${ANSWER_1} h-full`}
-          label="If you answer 1"
-          name="Repos that load the skill"
-          lines={['shop', 'billing', { del: 'infra' }, { del: 'blog' }]}
-        />
-        <Code
-          className={`${ANSWER_2} h-full`}
-          label="If you answer 2"
-          name="Repos that load the skill"
-          lines={['shop', 'billing', 'infra', 'blog']}
-        />
-      </Node>
-      <AgentSays
-        waiting={{
-          title: 'One of your global skills needs a decision.',
-          text: 'I won’t change anything until you answer.',
-        }}
-        first={{
-          title: 'Moved. It loads only in shop and billing.',
-          text: 'The global copy is in your backups, so you can undo this.',
-        }}
-        second={{
-          title: 'Kept. It still loads in every repo.',
-          text: 'It’s marked as global on purpose, and you can change that later.',
-        }}
+    <label className="has-checked:bg-primary has-checked:text-on-primary has-focus-visible:outline-accent relative flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-[10px] px-4 text-base font-semibold whitespace-nowrap transition-colors has-focus-visible:outline-3 has-focus-visible:outline-offset-3">
+      <input
+        type="radio"
+        name="skilllib-loads"
+        id={id}
+        defaultChecked={checked}
+        className="sr-only"
       />
-    </Example>
+      {children}
+    </label>
+  )
+}
+
+/** Which skills load in which repo, with skilllib and with global skills. */
+function Loads() {
+  return (
+    <div className={`${CARD} group p-5 sm:p-8`}>
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+        <div>
+          <p className="text-muted">Example</p>{' '}
+          <h2
+            id="loads"
+            className="text-[27px] leading-[1.12] font-extrabold tracking-[-0.025em] lg:text-[32px]"
+          >
+            What loads in each repo
+          </h2>
+        </div>
+        <div
+          role="radiogroup"
+          aria-labelledby="loads"
+          className="border-line rounded-control flex w-full border-2 p-1 sm:w-auto"
+        >
+          <Mode id="with-skilllib" checked>
+            With skilllib
+          </Mode>{' '}
+          <Mode id="all-global">All global</Mode>
+        </div>
+      </div>
+
+      <div
+        aria-hidden="true"
+        className={`${ROW} text-muted mt-7 text-center font-mono text-[13px] sm:text-base`}
+      >
+        <span className="hidden text-left sm:block">skill</span>
+        {REPOS.map((repo) => (
+          <span key={repo}>{repo}</span>
+        ))}
+      </div>
+
+      <ul className="mt-3 flex flex-col gap-4 sm:gap-2.5">
+        {SKILLS.map(([name, version, repos]) => (
+          <li key={name} className={ROW}>
+            <span className="col-span-4 font-mono font-medium sm:col-span-1">{name}</span>
+            <span className="sr-only">{`: used in ${repos.join(', ')}`}</span>
+            {REPOS.map((repo) =>
+              repos.includes(repo) ? (
+                <span key={repo} aria-hidden="true" className={`${TILE} bg-fill text-white`}>
+                  <span className={WITH}>v{version}</span>
+                  <span className={WITHOUT}>used</span>
+                </span>
+              ) : (
+                <span
+                  key={repo}
+                  aria-hidden="true"
+                  className={`${TILE} bg-background group-has-[#all-global:checked]:bg-attention/15 group-has-[#all-global:checked]:text-attention`}
+                >
+                  <span className={WITHOUT}>not used</span>
+                </span>
+              ),
+            )}
+          </li>
+        ))}
+      </ul>
+
+      <div className="border-line mt-6 border-t pt-5 text-xl font-bold" aria-live="polite">
+        <p className={WITH}>
+          <span className="sr-only">With skilllib: </span>
+          Skills load {used} times, always where they’re used.
+        </p>
+        <p className={WITHOUT}>
+          <span className="sr-only">If all skills are global: </span>
+          Skills load {all} times, and {all - used} times they aren’t used.
+        </p>
+      </div>
+    </div>
   )
 }
 
@@ -144,26 +169,26 @@ export default function SkilllibRoute() {
           repo={REPO}
           note="Open source (MIT). It runs on your machine: no server, no account."
         />
-        <GlobalSkill />
+        <Loads />
       </section>
 
       <DarkBand
         title="Skills pile up, and you lose track of what loads."
         text="They come from npx, plugins, claude.ai, your team and folders you copied. A global skill loads in every repo. Here’s one new skill, with and without skilllib."
       >
-        <div className="grid gap-14 lg:grid-cols-2">
-          <div className="flex flex-col gap-7">
+        <div className="grid gap-5 lg:grid-cols-2">
+          <div className="rounded-panel border-dark-line-strong flex flex-col gap-3 border-2 px-6 pt-7 pb-3 sm:px-8">
             <h3 className="text-[26px] font-extrabold tracking-[-0.02em]">Without skilllib</h3>
-            <ol>
-              <Step {...BEFORE}>
+            <ol className="divide-dark-line-strong divide-y">
+              <li className="py-5">
                 <Who>You</Who>
                 <p className="text-xl">Add a Stripe skill for the shop.</p>
-              </Step>
-              <Step {...BEFORE}>
+              </li>
+              <li className="py-5">
                 <Who>The skill</Who>
                 <p className="text-xl">It goes into a global folder.</p>
-              </Step>
-              <Step {...BEFORE} dot="border-[2.5px] border-dashed border-current" last>
+              </li>
+              <li className="py-5">
                 <Who>In your infra repo</Who>
                 <p className="text-dark-body">
                   Your agent reads about Stripe while it fixes Terraform.{' '}
@@ -171,28 +196,28 @@ export default function SkilllibRoute() {
                     That costs context, and skills fire when they shouldn’t.
                   </strong>
                 </p>
-              </Step>
+              </li>
             </ol>
           </div>
-          <div className="flex flex-col gap-7">
+          <div className="border-fill rounded-panel bg-fill flex flex-col gap-3 border-2 px-6 pt-7 pb-3 sm:px-8">
             <h3 className="text-[26px] font-extrabold tracking-[-0.02em]">With skilllib</h3>
-            <ol>
-              <Step {...AFTER}>
-                <Who>You</Who>
+            <ol className="divide-y divide-white/30">
+              <li className="py-5">
+                <Who className="text-white">You</Who>
                 <p className="text-xl">Add a Stripe skill for the shop.</p>
-              </Step>
-              <Step {...AFTER}>
-                <Who>The skill</Who>
+              </li>
+              <li className="py-5">
+                <Who className="text-white">The skill</Who>
                 <p className="text-xl">It goes into your library, and into the shop repo.</p>
-              </Step>
-              <Step {...AFTER} dot="bg-current ring-6 ring-accent-on-dark/22" last>
-                <Who>In your infra repo</Who>
-                <p className="text-dark-body">
+              </li>
+              <li className="py-5">
+                <Who className="text-white">In your infra repo</Who>
+                <p className="text-white">
                   Nothing changes.{' '}
                   <strong className="text-white">Each repo loads only the skills it needs.</strong>{' '}
                   When you improve the skill, the shop sees a new version and can update.
                 </p>
-              </Step>
+              </li>
             </ol>
           </div>
         </div>

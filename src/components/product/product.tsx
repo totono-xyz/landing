@@ -99,9 +99,9 @@ export function DarkBand({
   )
 }
 
-/** The speaker of a step in a thread. */
-export const Who = ({ children }: { children: string }) => (
-  <p className="text-dark-body text-base font-semibold">
+/** The speaker of a step. */
+export const Who = ({ children, className }: { children: string; className?: string }) => (
+  <p className={cn('text-dark-body text-base font-semibold', className)}>
     {children}
     <span className="sr-only">: </span>
   </p>

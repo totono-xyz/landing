@@ -12,86 +12,21 @@ npm install -g skilllib && skilllib agent-skill install
 
 Open source (MIT). It runs on your machine: no server, no account.
 
-Try it: answer your agent
+Example
 
-## Your Stripe skill loads in every repo, in every session. Where should it load?
+## What loads in each repo
 
-1
-Only in the repos that need it
-recommended
+With skilllib All global
 
-You take payments in shop and billing.
+- stripe: used in shop, billing
+- deploy: used in shop, billing, infra
+- terraform: used in infra
+- react-patterns: used in shop, blog
+- writing: used in blog
 
-2
-In every repo, on purpose
+With skilllib: Skills load 9 times, always where they’re used.
 
-skilllib stops warning you about it.
-
-I’d go with 1. You only use it in shop and billing, and it costs context everywhere else.
-
-Before you answer: Your agent runs
-
-```
-$ skilllib global
-⚠ stripe
-
-1 not reviewed.
-```
-
-If you answer 1: Your agent runs
-
-```
-$ skilllib global move stripe --to shop,billing
-✓ stripe now loads only in shop, billing
-```
-
-If you answer 2: Your agent runs
-
-```
-$ skilllib global keep stripe
-✓ Keeping stripe global on purpose
-```
-
-Before you answer: Repos that load the skill
-
-```
-shop
-billing
-infra
-blog
-```
-
-If you answer 1: Repos that load the skill
-
-```
-  shop
-  billing
-- infra
-- blog
-```
-
-If you answer 2: Repos that load the skill
-
-```
-shop
-billing
-infra
-blog
-```
-
-Agent
-
-Before you answer: One of your global skills needs a decision.
-
-I won’t change anything until you answer.
-
-If you answer 1: Moved. It loads only in shop and billing.
-
-The global copy is in your backups, so you can undo this.
-
-If you answer 2: Kept. It still loads in every repo.
-
-It’s marked as global on purpose, and you can change that later.
+If all skills are global: Skills load 20 times, and 11 times they aren’t used.
 
 ## Skills pile up, and you lose track of what loads.
 

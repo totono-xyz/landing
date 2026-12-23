@@ -104,10 +104,24 @@ const rule = (html, cls) => {
   return ''
 }
 
-for (const [page, count] of [
-  ['dogma', 8],
-  ['skilllib', 9],
-])
+test('the skilllib example works with no JavaScript, and its totals match its tiles', () => {
+  const html = read('skilllib.html')
+  const count = (re) => [...html.matchAll(re)].length
+  const used = count(/>used<\/span>/g)
+  const unused = count(/>not used<\/span>/g)
+  const text = html.replace(/<[^>]+>/g, '')
+  assert.ok(used > 0 && unused > 0)
+  assert.match(text, new RegExp(`Skills load ${used} times, always`))
+  assert.match(
+    text,
+    new RegExp(`Skills load ${used + unused} times, and ${unused} times they aren`),
+  )
+  assert.match(html, /<input type="radio" id="with-skilllib"[^>]*checked=""/)
+  assert.match(rule(html, 'group-has-[#all-global:checked]:hidden'), /display:none/)
+  assert.match(rule(html, 'group-has-[#all-global:checked]:block'), /display:block/)
+})
+
+for (const [page, count] of [['dogma', 8]])
   test(`the ${page} example works with no JavaScript: each panel shows only in the state that its label names`, () => {
     const html = read(`${page}.html`)
     const example = html.slice(html.indexOf('class="group '))
