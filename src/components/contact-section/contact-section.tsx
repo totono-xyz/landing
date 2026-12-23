@@ -16,6 +16,10 @@ function ContactSection() {
           <h2 className="text-[clamp(44px,7vw,92px)] leading-[0.95] font-extrabold tracking-[-0.05em] text-balance">
             Tell us what you want built.
           </h2>
+          <p className="mt-6 max-w-[560px] text-xl text-pretty">
+            Get a price in writing. Send three lines: your product, what you need, and your
+            deadline.
+          </p>
           <div className="relative mt-8 flex flex-wrap items-center gap-x-5 gap-y-2">
             <a
               className="rounded-control inline-flex min-h-[54px] items-center gap-2.5 bg-white px-6 font-bold text-[#14161a] transition-opacity hover:opacity-90"

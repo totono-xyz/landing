@@ -71,7 +71,7 @@ test('Accept: text/markdown serves the markdown sibling with Vary: Accept', asyn
   const home = await get('/', 'text/markdown, text/html;q=0.8')
   assert.match(
     await home.text(),
-    /# Ship your software faster, for less\. You keep the product calls\./,
+    /# AI agents write the code\. You decide how your business works\./,
   )
 })
 

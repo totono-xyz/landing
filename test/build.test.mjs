@@ -21,6 +21,7 @@ const pages = {
   'faq.html': '/faq',
   'disambiguation.html': '/disambiguation',
   'skilllib.html': '/skilllib',
+  'skilllib/details.html': '/skilllib/details',
   'dogma.html': '/dogma',
   'dogma/details.html': '/dogma/details',
   'nearshore-ai-software-development.html': '/nearshore-ai-software-development',
@@ -76,6 +77,7 @@ test('nested copies match the flat pages so /about and /about/ serve the same HT
     'faq',
     'disambiguation',
     'skilllib',
+    'skilllib/details',
     'dogma',
     'dogma/details',
   ]) {
@@ -179,11 +181,13 @@ test('an empty line in a code panel keeps the height of one line', () => {
   assert.match(rule(html, 'min-h-[1lh]'), /min-height:1lh/)
 })
 
-test('the home page links to skilllib and Dogma, and the two Dogma pages link to each other', () => {
+test('the home page links to skilllib and Dogma, and the two pages of each tool link to each other', () => {
   assert.match(read('index.html'), /href="\/skilllib"/)
   assert.match(read('index.html'), /href="\/dogma"/)
   assert.match(read('dogma.html'), /href="\/dogma\/details"/)
   assert.match(read('dogma/details.html'), /href="\/dogma"/)
+  assert.match(read('skilllib.html'), /href="\/skilllib\/details"/)
+  assert.match(read('skilllib/details.html'), /href="\/skilllib"/)
 })
 
 test('every page preloads the one text font', () => {

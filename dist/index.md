@@ -1,10 +1,10 @@
 Nearshore agentic software factory
 
-# Ship your software faster, for less. You keep the product calls.
+# AI agents write the code. You decide how your business works.
 
-Our engineers run AI agents on your code and check every change. You answer the product questions.
+When a business rule is unclear, our agents ask you. An engineer checks every change before you get it.
 
-[Email us](mailto:toni.tralice@totono.xyz)
+[Get a written price](mailto:toni.tralice@totono.xyz)
 
 [How pricing works](https://totono.xyz/#price)
 
@@ -36,9 +36,9 @@ Works with the AI tools your team uses
 - Others on request
 
 How it works · what it costs
-## You know the price before any work starts.
+## US quality, at Argentina prices.
 
-The first call and the written proposal are free.
+You get the price in writing before work starts. The first call and the proposal are free.
 
 - Email us: Tell us what you want built. We reply within two business days to set up a call.
 - Get a written price: Scope, timeline and price. You decide if we start.
@@ -51,17 +51,9 @@ The first call and the written proposal are free.
 - AI agents do much of the work: One engineer covers what usually takes several.
 
 Our tools
-## Two tools that keep the agents on track.
+## Why our agents don’t guess.
 
-We built them, and we use them every day on client work.
-
-### skilllib
-
-Every agent follows the same instructions.
-
-Agent skills, managed like dependencies: versioned, and pinned in each repo. Open source.
-
-[See skilllib](https://totono.xyz/skilllib)[GitHub](https://github.com/atralice/skillLib)[npm](https://www.npmjs.com/package/skilllib)
+We built two tools for this, and we use them every day.
 
 ### Dogma
 
@@ -71,13 +63,23 @@ Agents propose, build and ask. Your answer becomes a rule, and the code points t
 
 [See Dogma](https://totono.xyz/dogma)[GitHub](https://github.com/atralice/dogma)
 
-## Your project stays in your hands.
+### skilllib
+
+Every agent follows the same instructions.
+
+Agent skills, managed like dependencies: versioned, and pinned in each repo. Open source.
+
+[See skilllib](https://totono.xyz/skilllib)[GitHub](https://github.com/atralice/skillLib)[npm](https://www.npmjs.com/package/skilllib)
+
+## Your code and your decisions stay with you.
 
 - You see every change: Work lands in your own repository, as pull requests that an engineer already checked.
 - The rules stay with you: Agent instructions and your decisions are plain files you can read.
 - A US contract, one invoice: You sign with TOTONO LLC, in Delaware. We work US Eastern hours, in English or Spanish.
 
 ## Tell us what you want built.
+
+Get a price in writing. Send three lines: your product, what you need, and your deadline.
 
 [Email us](mailto:toni.tralice@totono.xyz)toni.tralice@totono.xyz
 

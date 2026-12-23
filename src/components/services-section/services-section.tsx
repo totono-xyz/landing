@@ -32,10 +32,11 @@ function ServicesSection() {
             id="price-title"
             className="mb-4 text-[clamp(34px,4.4vw,56px)] leading-[1] font-extrabold tracking-[-0.04em] text-balance"
           >
-            You know the price before any work starts.
+            US quality, at Argentina prices.
           </h2>
           <p className="text-on-surface-variant text-xl text-pretty">
-            The first call and the written proposal are free.
+            You get the price in writing before work starts. The first call and the proposal are
+            free.
           </p>
         </div>
 

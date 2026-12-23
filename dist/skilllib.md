@@ -1,8 +1,8 @@
 skilllib · by Totono
 
-# Manage agent skills like dependencies.
+# Give each project only the skills it needs.
 
-One library for all your skills. Each repo gets only the ones it needs, and every agent you use can see them.
+A skill is a folder of instructions that teaches an AI agent to do a task your way. skilllib keeps all your skills in one library and puts the right ones in each project.
 
 ```
 npm install -g skilllib && skilllib agent-skill install
@@ -28,9 +28,11 @@ With skilllib: Skills load 9 times, always where they’re used.
 
 If all skills are global: Skills load 20 times, and 11 times they aren’t used.
 
+[See how it works](https://totono.xyz/skilllib/details)
+
 ## Skills pile up, and you lose track of what loads.
 
-They come from npx, plugins, claude.ai, your team and folders you copied. A global skill loads in every repo. Here’s one new skill, with and without skilllib.
+They come from plugins, downloads, your team and folders you copied. Many load in every project, even where they make no sense. Here’s one new skill, with and without skilllib.
 
 ### Without skilllib
 
@@ -44,41 +46,28 @@ They come from npx, plugins, claude.ai, your team and folders you copied. A glob
 - The skill: It goes into your library, and into the shop repo.
 - In your infra repo: Nothing changes. Each repo loads only the skills it needs. When you improve the skill, the shop sees a new version and can update.
 
+## What you get
+
+Your skills stay in order, however many you have.
+
+- One library: Each skill has one master copy. Improve it once, and every project that uses it can update.
+- The right skills in each project: Your payments skill loads in the shop. It stays out of the blog.
+- The same skills for every agent: Claude Code, Cursor, Codex, Zed and Grok look in different folders. skilllib puts each skill where the agents you use can find it.
+- A list of what to fix: See the skills that are duplicated, out of date or broken, each with its fix.
+- A way back: What skilllib removes goes to a backup, and you can restore it.
+
 ## Your agents run it
 
-One small skill teaches your agents to use skilllib. Ask in plain words. They ask you before they change anything you didn’t ask for.
+You don’t have to learn the commands. Ask your agent in plain words. It asks you before it changes anything you didn’t ask for.
 
-- Which skills can you use here, and where does each come from? The agent runs: skilllib status --json
-- Which skills do I use most? The agent runs: skilllib usage --json
-- Is anything broken or out of date? Fix it. The agent runs: skilllib doctor --fix
-- Add the deploy skill from github.com/acme/skills. The agent runs: skilllib install acme/skills@deploy
-
-## Pinned, like packages
-
-Every change to a skill makes a new version. Each repo pins the version it uses.
-
-Pins are personal by default and stay out of git. Share one with your team, and it goes into skilllib.json.
-
-skilllib.json
-
-```
-{
-  "skills": {
-    "stripe": { "version": 2, "hash": "318bf4b94df4911c" }
-  }
-}
-```
-
-- **skilllib sync**: Installs exactly the versions that the repo pins. Like npm ci.
-- **skilllib outdated**: Lists the skills that have a newer version. Like npm outdated.
-- **skilllib update**: Moves to the newest version. Like npm update.
+- “Which skills can you use here, and where does each come from?”
+- “Which of my skills should this project use?”
+- “Is anything broken or out of date? Fix it.”
 
 ## An app, when you want to look yourself
 
-Run skilllib. You see where each skill comes from, how often it was used and what to fix.
-
-What skilllib removes goes to a backup, and you can put it back.
+Run skilllib. You see where each skill comes from, how often Claude Code used it and what to fix.
 
 [Open the picture of the app](https://totono.xyz/skilllib-app.svg)
 
-[Read the docs on GitHub](https://github.com/atralice/skillLib#readme)
+[How skilllib works](https://totono.xyz/skilllib/details)[Read the docs on GitHub](https://github.com/atralice/skillLib#readme)

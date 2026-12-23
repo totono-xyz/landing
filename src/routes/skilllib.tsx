@@ -1,10 +1,10 @@
 import {
   BUTTON,
   CARD,
-  Code,
   DarkBand,
-  NOTE,
+  Name,
   Part,
+  Points,
   ProductHero,
   ProductPage,
   RULED,
@@ -14,7 +14,7 @@ import {
 // Every claim, command and message here comes from the README and the source of skilllib
 // (github.com/atralice/skillLib). Check them there before you change this page.
 
-const REPO = 'https://github.com/atralice/skillLib'
+export const REPO = 'https://github.com/atralice/skillLib'
 const NPM = 'https://www.npmjs.com/package/skilllib'
 
 const REPOS = ['shop', 'billing', 'infra', 'blog']
@@ -129,28 +129,38 @@ function Loads() {
   )
 }
 
-const LIKE_NPM = [
-  ['skilllib sync', 'npm ci', 'Installs exactly the versions that the repo pins.'],
-  ['skilllib outdated', 'npm outdated', 'Lists the skills that have a newer version.'],
-  ['skilllib update', 'npm update', 'Moves to the newest version.'],
-]
+const GAINS = [
+  [
+    'One library',
+    'Each skill has one master copy. Improve it once, and every project that uses it can update.',
+  ],
+  [
+    'The right skills in each project',
+    'Your payments skill loads in the shop. It stays out of the blog.',
+  ],
+  [
+    'The same skills for every agent',
+    'Claude Code, Cursor, Codex, Zed and Grok look in different folders. skilllib puts each skill where the agents you use can find it.',
+  ],
+  [
+    'A list of what to fix',
+    'See the skills that are duplicated, out of date or broken, each with its fix.',
+  ],
+  ['A way back', 'What skilllib removes goes to a backup, and you can restore it.'],
+] as const
 
 const ASKS = [
-  ['Which skills can you use here, and where does each come from?', 'skilllib status --json'],
-  ['Which skills do I use most?', 'skilllib usage --json'],
-  ['Is anything broken or out of date? Fix it.', 'skilllib doctor --fix'],
-  ['Add the deploy skill from github.com/acme/skills.', 'skilllib install acme/skills@deploy'],
+  'Which skills can you use here, and where does each come from?',
+  'Which of my skills should this project use?',
+  'Is anything broken or out of date? Fix it.',
 ]
-
-const Name = ({ children }: { children: string }) => (
-  <code className="font-mono text-[0.9em] whitespace-nowrap">{children}</code>
-)
 
 export default function SkilllibRoute() {
   return (
     <ProductPage
       links={
         <>
+          <a href="/skilllib/details">How skilllib works</a>
           <a href={REPO}>skilllib on GitHub</a>
           <a href={NPM}>skilllib on npm</a>
         </>
@@ -161,20 +171,26 @@ export default function SkilllibRoute() {
           name="skilllib"
           title={
             <>
-              Manage agent skills like <span className="text-secondary">dependencies</span>.
+              Give each project only the <span className="text-secondary">skills</span> it needs.
             </>
           }
-          text="One library for all your skills. Each repo gets only the ones it needs, and every agent you use can see them."
+          text="A skill is a folder of instructions that teaches an AI agent to do a task your way. skilllib keeps all your skills in one library and puts the right ones in each project."
           command="npm install -g skilllib && skilllib agent-skill install"
           repo={REPO}
           note="Open source (MIT). It runs on your machine: no server, no account."
         />
         <Loads />
+
+        <div className="flex justify-center">
+          <a href="/skilllib/details" className={BUTTON}>
+            See how it works
+          </a>
+        </div>
       </section>
 
       <DarkBand
         title="Skills pile up, and you lose track of what loads."
-        text="They come from npx, plugins, claude.ai, your team and folders you copied. A global skill loads in every repo. Here’s one new skill, with and without skilllib."
+        text="They come from plugins, downloads, your team and folders you copied. Many load in every project, even where they make no sense. Here’s one new skill, with and without skilllib."
       >
         <div className="grid gap-5 lg:grid-cols-2">
           <div className="rounded-panel border-dark-line-strong flex flex-col gap-3 border-2 px-6 pt-7 pb-3 sm:px-8">
@@ -225,76 +241,40 @@ export default function SkilllibRoute() {
 
       <div className="mx-auto max-w-6xl px-6 pt-4 pb-14 sm:pb-20 lg:pb-24 [&>section:first-child]:border-t-0">
         <Part
+          id="gains"
+          title="What you get"
+          text={<p>Your skills stay in order, however many you have.</p>}
+        >
+          <Points items={GAINS} />
+        </Part>
+
+        <Part
           id="agents"
           title="Your agents run it"
           text={
             <p>
-              One small skill teaches your agents to use skilllib. Ask in plain words. They ask you
-              before they change anything you didn’t ask for.
+              You don’t have to learn the commands. Ask your agent in plain words. It asks you
+              before it changes anything you didn’t ask for.
             </p>
           }
         >
           <ul className={RULED}>
-            {ASKS.map(([ask, command]) => (
-              <li key={ask} className="flex flex-col gap-0.5 py-4">
-                <p className="font-bold text-balance">
-                  {ask}
-                  <span className="sr-only"> The agent runs: </span>
-                </p>
-                <p className="text-muted font-mono text-[15px] wrap-anywhere"> {command}</p>
+            {ASKS.map((ask) => (
+              <li key={ask} className="py-4 text-xl font-bold text-balance">
+                “{ask}”
               </li>
             ))}
           </ul>
         </Part>
 
         <Part
-          id="versions"
-          title="Pinned, like packages"
-          text={
-            <>
-              <p>
-                Every change to a skill makes a new version. Each repo pins the version it uses.
-              </p>
-              <p>
-                Pins are personal by default and stay out of git. Share one with your team, and it
-                goes into <Name>skilllib.json</Name>.
-              </p>
-            </>
-          }
-        >
-          <Code
-            name="skilllib.json"
-            lines={[
-              '{',
-              '  "skills": {',
-              '    "stripe": { "version": 2, "hash": "318bf4b94df4911c" }',
-              '  }',
-              '}',
-            ]}
-          />
-          <dl className={`${RULED} mt-3`}>
-            {LIKE_NPM.map(([command, npm, what]) => (
-              <div key={command} className="grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[180px_1fr]">
-                <dt className="font-mono text-base font-medium">{command}</dt>
-                <dd className={NOTE}>
-                  {what} Like <Name>{npm}</Name>.
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Part>
-
-        <Part
           id="app"
           title="An app, when you want to look yourself"
           text={
-            <>
-              <p>
-                Run <Name>skilllib</Name>. You see where each skill comes from, how often it was
-                used and what to fix.
-              </p>
-              <p>What skilllib removes goes to a backup, and you can put it back.</p>
-            </>
+            <p>
+              Run <Name>skilllib</Name>. You see where each skill comes from, how often Claude Code
+              used it and what to fix.
+            </p>
           }
         >
           <a
@@ -314,6 +294,9 @@ export default function SkilllibRoute() {
         </Part>
 
         <div className="mt-14 flex flex-wrap justify-center gap-3">
+          <a href="/skilllib/details" className={BUTTON}>
+            How skilllib works
+          </a>
           <a href={`${REPO}#readme`} className={BUTTON}>
             Read the docs on GitHub
           </a>

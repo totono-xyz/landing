@@ -43,13 +43,26 @@ function ToolsSection() {
       <div className="mx-auto max-w-6xl px-6 py-14 sm:py-20 lg:py-24">
         <span className="text-dark-muted mb-3 block">Our tools</span>
         <h2 className="mb-3 text-[34px] leading-[1.08] font-extrabold tracking-[-0.03em] text-balance">
-          Two tools that keep the agents on track.
+          Why our agents don’t guess.
         </h2>
         <p className="text-dark-body mb-12 text-xl">
-          We built them, and we use them every day on client work.
+          We built two tools for this, and we use them every day.
         </p>
 
         <div className="grid md:grid-cols-2 md:gap-x-10">
+          <Tool
+            name="Dogma"
+            benefit="Every product decision is written down."
+            body="Agents propose, build and ask. Your answer becomes a rule, and the code points to it."
+            links={
+              <>
+                <a href="/dogma" className="text-accent-on-dark underline-offset-4 hover:underline">
+                  See Dogma
+                </a>
+                <Out href="https://github.com/atralice/dogma">GitHub</Out>
+              </>
+            }
+          />
           <Tool
             name="skilllib"
             benefit="Every agent follows the same instructions."
@@ -64,19 +77,6 @@ function ToolsSection() {
                 </a>
                 <Out href="https://github.com/atralice/skillLib">GitHub</Out>
                 <Out href="https://www.npmjs.com/package/skilllib">npm</Out>
-              </>
-            }
-          />
-          <Tool
-            name="Dogma"
-            benefit="Every product decision is written down."
-            body="Agents propose, build and ask. Your answer becomes a rule, and the code points to it."
-            links={
-              <>
-                <a href="/dogma" className="text-accent-on-dark underline-offset-4 hover:underline">
-                  See Dogma
-                </a>
-                <Out href="https://github.com/atralice/dogma">GitHub</Out>
               </>
             }
           />

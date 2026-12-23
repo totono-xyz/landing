@@ -10,8 +10,11 @@ import {
   Example,
   NOT_ANSWER_2,
   Node,
+  Part,
+  Points,
   ProductHero,
   ProductPage,
+  RULED,
   Step,
   WAITING,
   Who,
@@ -122,6 +125,36 @@ function Refund() {
   )
 }
 
+const GAINS = [
+  [
+    'No hidden choices',
+    'You see the product decisions your agent made, with the other options it had.',
+  ],
+  [
+    'Questions you can answer fast',
+    'Each one has the options, an example and the risk. Reply with a number.',
+  ],
+  [
+    'Work that doesn’t stop',
+    'The agent builds its best option and asks you when the work is done.',
+  ],
+  [
+    'A memory for your product',
+    'The next agent, or the next person, can see what you decided and in which words.',
+  ],
+] as const
+
+const SCOPE = [
+  [
+    'Dogma asks you',
+    [
+      'What does a customer get back after a late cancel?',
+      'How many days does a customer have to return an item?',
+    ],
+  ],
+  ['Dogma doesn’t ask you', ['Which library sends the email?', 'What is this function called?']],
+] as const
+
 const Meta = ({ children }: { children: string }) => (
   <p className="text-dark-body font-mono text-sm"> {children}</p>
 )
@@ -141,10 +174,10 @@ export default function DogmaRoute() {
           name="Dogma"
           title={
             <>
-              Build an app from <span className="text-secondary">decisions</span>.
+              Know what your AI agent <span className="text-secondary">decided</span>.
             </>
           }
-          text="A skill for coding agents. Your agent writes down the product decisions it makes, then asks you about them. Your answer becomes a rule."
+          text="When you ask an agent for a feature, it makes choices about how your product works. Dogma makes it write those choices down and ask you. Your answer becomes a rule."
           command="npx skills add atralice/dogma --skill decisions"
           repo={REPO}
           note="No package, no app. Just files in your repo."
@@ -214,6 +247,51 @@ export default function DogmaRoute() {
           </div>
         </div>
       </DarkBand>
+
+      <div className="mx-auto max-w-6xl px-6 pt-4 pb-14 sm:pb-20 lg:pb-24 [&>section:first-child]:border-t-0">
+        <Part
+          id="gains"
+          title="What you get"
+          text={<p>You make the product decisions, and you can find them later.</p>}
+        >
+          <Points items={GAINS} />
+        </Part>
+
+        <Part
+          id="scope"
+          title="What counts as a decision"
+          text={
+            <p>
+              Dogma asks about what your app does for its users. It leaves the technical choices to
+              your developers and agents.
+            </p>
+          }
+        >
+          <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            {SCOPE.map(([title, questions]) => (
+              <div key={title}>
+                <h3 className="mb-3 text-[21px] font-extrabold tracking-[-0.02em]">{title}</h3>
+                <ul className={RULED}>
+                  {questions.map((question) => (
+                    <li key={question} className="py-4 text-pretty">
+                      {question}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </Part>
+
+        <div className="mt-14 flex flex-wrap justify-center gap-3">
+          <a href="/dogma/details" className={BUTTON}>
+            How Dogma works
+          </a>
+          <a href={REPO} className={BUTTON}>
+            Dogma on GitHub
+          </a>
+        </div>
+      </div>
     </ProductPage>
   )
 }

@@ -76,15 +76,15 @@ function HeroSection() {
           <p className="text-muted">Nearshore agentic software factory</p>
 
           <h1 className="mt-3 text-[clamp(38px,5vw,62px)] leading-[1] font-extrabold tracking-[-0.045em] text-balance">
-            <span className="block">Ship your software faster, for less.</span>{' '}
+            <span className="block">AI agents write the code.</span>{' '}
             <span className="block">
-              You keep the <span className="text-secondary">product calls.</span>
+              You decide <span className="text-secondary">how your business works.</span>
             </span>
           </h1>
 
           <p className="text-on-surface-variant mt-5 max-w-[500px] text-xl text-pretty">
-            Our engineers run AI agents on your code and check every change. You answer the product
-            questions.
+            When a business rule is unclear, our agents ask you. An engineer checks every change
+            before you get it.
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">
@@ -94,7 +94,7 @@ function HeroSection() {
                 data-copy={EMAIL}
                 className="bg-fill hover:bg-fill-hover rounded-control inline-flex min-h-[54px] items-center gap-2.5 px-6 font-bold text-white transition-colors max-sm:w-full max-sm:justify-center"
               >
-                Email us
+                Get a written price
                 <ArrowIcon />
               </a>
               <span

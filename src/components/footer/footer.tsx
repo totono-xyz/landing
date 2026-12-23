@@ -3,8 +3,8 @@ import type { ReactNode } from 'react'
 const EMAIL = 'toni.tralice@totono.xyz'
 
 const TOOLS = [
-  ['skilllib', '/skilllib', 'Manage agent skills like dependencies.'],
-  ['Dogma', '/dogma', 'Build an app from decisions.'],
+  ['skilllib', '/skilllib', 'Give each project only the skills it needs.'],
+  ['Dogma', '/dogma', 'Know what your AI agent decided.'],
 ] as const
 
 const LINKS = [

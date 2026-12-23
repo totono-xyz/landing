@@ -72,6 +72,48 @@ export function ProductHero({
   )
 }
 
+/** The top of a details page: a link back to the product page, the title and its text. */
+export function DetailsHero({ name, href, text }: { name: string; href: string; text: string }) {
+  return (
+    <>
+      <p>
+        <a
+          href={href}
+          className="text-secondary inline-flex min-h-11 items-center font-semibold underline"
+        >
+          ← Back to {name}
+        </a>
+      </p>
+      <h1 className="mt-3 text-[clamp(38px,5.6vw,68px)] leading-[1] font-extrabold tracking-[-0.045em] text-balance">
+        How {name} works.
+      </h1>
+      <p className="text-on-surface-variant mt-[22px] max-w-[660px] text-[21px] text-pretty">
+        {text}
+      </p>
+    </>
+  )
+}
+
+/** A list of titles, each with its text. */
+export const Points = ({ items }: { items: readonly (readonly [string, string])[] }) => (
+  <ul className={RULED}>
+    {items.map(([title, body]) => (
+      <li key={title} className="py-4">
+        <p className="font-bold">
+          {title}
+          {!/[.?]$/.test(title) && <span className="sr-only">:</span>}
+        </p>{' '}
+        <p className={NOTE}>{body}</p>
+      </li>
+    ))}
+  </ul>
+)
+
+/** A file, a folder or a command inside a sentence. */
+export const Name = ({ children }: { children: string }) => (
+  <code className="font-mono text-[0.9em]">{children}</code>
+)
+
 /** The dark band of a page: a title on the left, its text on the right, and the content below. */
 export function DarkBand({
   id,

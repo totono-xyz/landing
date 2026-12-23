@@ -10,6 +10,7 @@ import NearshorePage from '@/routes/nearshore-ai-software-development'
 import NotFoundPage from '@/routes/not-found'
 import PrivacyPage from '@/routes/privacy'
 import SkilllibPage from '@/routes/skilllib'
+import SkilllibDetailsPage from '@/routes/skilllib-details'
 
 export const SITE_URL = 'https://totono.xyz'
 
@@ -33,13 +34,19 @@ export const routes: Record<string, Route> = {
     Component: AboutPage,
   },
   '/skilllib': {
-    title: 'skilllib: manage agent skills like dependencies | Totono',
+    title: 'skilllib: give each project only the skills it needs | Totono',
     description:
-      'One library for all your agent skills. Each repo gets only the ones it needs, pinned to a version, and every agent you use can see them. Open source.',
+      'Manage agent skills like dependencies. One library for all of them, and only the right ones in each project, for every agent you use. Open source.',
     Component: SkilllibPage,
   },
+  '/skilllib/details': {
+    title: 'How skilllib works | Totono',
+    description:
+      'The library, the pins, the folders each agent reads and the health checks: how skilllib gives each repo the right agent skills.',
+    Component: SkilllibDetailsPage,
+  },
   '/dogma': {
-    title: 'Dogma: build an app from decisions | Totono',
+    title: 'Dogma: know what your AI agent decided | Totono',
     description:
       'A skill for coding agents. Your agent writes down the product decisions it makes, then asks you about them. Your answer becomes a rule.',
     Component: DogmaPage,

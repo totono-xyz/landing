@@ -24,7 +24,7 @@ function OwnSection() {
         id="own-title"
         className="text-[clamp(34px,4.4vw,56px)] leading-[1] font-extrabold tracking-[-0.04em] text-balance"
       >
-        Your project stays in your hands.
+        Your code and your decisions stay with you.
       </h2>
       <ul className="border-primary mt-10 border-t-2">
         {ITEMS.map(([title, body]) => (
