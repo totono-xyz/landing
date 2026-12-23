@@ -9,6 +9,8 @@ import HomePage from '@/routes/home'
 import NearshorePage from '@/routes/nearshore-ai-software-development'
 import NotFoundPage from '@/routes/not-found'
 import PrivacyPage from '@/routes/privacy'
+import SkilllibPage from '@/routes/skilllib'
+import SkilllibDetailsPage from '@/routes/skilllib-details'
 
 export const SITE_URL = 'https://totono.xyz'
 
@@ -16,11 +18,7 @@ type Route = {
   title: string
   description: string
   Component: ComponentType
-  /** The one font file to preload, in place of the fonts in index.html. */
-  font?: string
 }
-
-const DOGMA_FONT = '/fonts/atkinson-hyperlegible-next-var.woff2'
 
 export const routes: Record<string, Route> = {
   '/': {
@@ -35,19 +33,29 @@ export const routes: Record<string, Route> = {
       'One engineer and a fleet of agents on your codebase, run on the AI tools we build (skilllib, Dogma). Engineers in Argentina, a US company. Led by Antonio Tralice (YC S20).',
     Component: AboutPage,
   },
+  '/skilllib': {
+    title: 'skilllib: give each project only the skills it needs | Totono',
+    description:
+      'Manage agent skills like dependencies. One library for all of them, and only the right ones in each project, for every agent you use. Open source.',
+    Component: SkilllibPage,
+  },
+  '/skilllib/details': {
+    title: 'How skilllib works | Totono',
+    description:
+      'The library, the pins, the folders each agent reads and the health checks: how skilllib gives each repo the right agent skills.',
+    Component: SkilllibDetailsPage,
+  },
   '/dogma': {
-    title: 'Dogma: build an app from decisions | Totono',
+    title: 'Dogma: know what your AI agent decided | Totono',
     description:
       'A skill for coding agents. Your agent writes down the product decisions it makes, then asks you about them. Your answer becomes a rule.',
     Component: DogmaPage,
-    font: DOGMA_FONT,
   },
   '/dogma/details': {
     title: 'How Dogma works | Totono',
     description:
       'The skill, the decision file, the link to the code and the question you get at the end: how Dogma keeps product decisions in your repo.',
     Component: DogmaDetailsPage,
-    font: DOGMA_FONT,
   },
   '/nearshore-ai-software-development': {
     title: 'Nearshore AI software development from Argentina | Totono',

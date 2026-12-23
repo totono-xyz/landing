@@ -1,5 +1,16 @@
-import type { ReactNode } from 'react'
-import { CARD, Code, Command, DogmaPage, ID, NOTE, REPO, Step } from '@/components/dogma'
+import {
+  CARD,
+  Code,
+  Command,
+  DetailsHero,
+  Name,
+  NOTE,
+  Part,
+  Points,
+  ProductPage,
+  Step,
+} from '@/components/product'
+import { ID, REPO } from '@/routes/dogma'
 
 // The technical page of Dogma. The facts come from skills/decisions/SKILL.md in
 // github.com/atralice/dogma. When that file changes, check this page.
@@ -60,7 +71,27 @@ const RULES = [
   ['Only product decisions count.', 'What the app does for its users, not which library it uses.'],
   ['Finish first, then ask.', 'An open question never blocks the work.'],
   ['Answers are never edited.', 'Changed your mind? Make a new decision.'],
-]
+] as const
+
+const CONFLICT = [
+  [
+    'It makes a new decision',
+    'The new one replaces the old one. The agent builds it and asks you to confirm.',
+  ],
+  [
+    'It doesn’t bend the test',
+    'If a test with a decision id fails, the agent reads that decision first. It must not change the test only to make it pass.',
+  ],
+] as const
+
+const LIMITS = [
+  [
+    'It’s instructions, not enforcement.',
+    'An agent can miss a decision, so still review its work.',
+  ],
+  ['Nothing blocks a merge by itself.', 'The skill tells the agent to wait for your answers.'],
+  ['Your agent has no skills?', 'Give it SKILL.md and ask it to follow “Set up a repo”.'],
+] as const
 
 const FIELDS = [
   ['id', 'The short name you’ll see in the code and the tests.'],
@@ -93,54 +124,24 @@ const LIST = [
   'sign-in | D-c20f-1 | How a customer signs in | email-link',
 ]
 
-function Part({
-  id,
-  title,
-  text,
-  children,
-}: {
-  id: string
-  title: string
-  text: ReactNode
-  children: ReactNode
-}) {
-  return (
-    <section
-      id={id}
-      className="border-line mt-12 grid scroll-mt-20 gap-x-16 gap-y-6 border-t pt-10 lg:mt-16 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:pt-14"
-    >
-      <div className="text-on-surface-variant flex min-w-0 flex-col gap-4 text-pretty">
-        <h2 className="text-primary text-[34px] leading-[1.08] font-extrabold tracking-[-0.03em] text-balance">
-          {title}
-        </h2>
-        {text}
-      </div>
-      <div className="flex min-w-0 flex-col gap-[18px]">{children}</div>
-    </section>
-  )
-}
-
-const Name = ({ children }: { children: string }) => (
-  <code className="font-mono text-[0.9em]">{children}</code>
-)
 const LINK = 'text-secondary font-semibold underline'
 
 export default function DogmaDetailsRoute() {
   return (
-    <DogmaPage link={{ href: '/dogma', text: 'Back to Dogma' }}>
-      <div className="mx-auto max-w-6xl px-6 pt-14 pb-22">
-        <p>
-          <a href="/dogma" className={`${LINK} inline-flex min-h-11 items-center`}>
-            ← Back to Dogma
-          </a>
-        </p>
-        <h1 className="mt-5 text-[clamp(42px,6vw,76px)] leading-[0.96] font-extrabold tracking-[-0.045em] text-balance">
-          How Dogma works.
-        </h1>
-        <p className="text-on-surface-variant mt-[22px] max-w-[660px] text-[21px] text-pretty">
-          Dogma teaches your agent three habits: write product decisions down, link them to the
-          code, and ask you before they become rules.
-        </p>
+    <ProductPage
+      links={
+        <>
+          <a href="/dogma">Back to Dogma</a>
+          <a href={REPO}>Dogma on GitHub</a>
+        </>
+      }
+    >
+      <div className="mx-auto max-w-6xl px-6 pt-6 pb-14 sm:pb-22">
+        <DetailsHero
+          name="Dogma"
+          href="/dogma"
+          text="Dogma teaches your agent three habits: write product decisions down, link them to the code, and ask you before they become rules."
+        />
 
         <Part
           id="skill"
@@ -160,13 +161,7 @@ export default function DogmaDetailsRoute() {
             </>
           }
         >
-          <ul className={`${CARD} px-7 py-3`}>
-            {RULES.map(([rule, body]) => (
-              <li key={rule} className="border-line border-t py-4 first:border-t-0">
-                <p className="font-bold">{rule}</p> <p className={NOTE}>{body}</p>
-              </li>
-            ))}
-          </ul>
+          <Points items={RULES} />
         </Part>
 
         <Part
@@ -248,7 +243,7 @@ export default function DogmaDetailsRoute() {
             </>
           }
         >
-          <ol className={`${CARD} p-7`}>
+          <ol className={`${CARD} p-5 sm:p-7`}>
             {STEPS.map(([step, body], i) => (
               <Step
                 key={step}
@@ -317,13 +312,47 @@ export default function DogmaDetailsRoute() {
         </Part>
 
         <Part
+          id="conflict"
+          title="When a request breaks a rule"
+          text={
+            <p>You ask for something that goes against an old answer. The agent has to tell you.</p>
+          }
+        >
+          <Points items={CONFLICT} />
+        </Part>
+
+        <Part
+          id="branches"
+          title="When many branches make decisions"
+          text={
+            <>
+              <p>
+                Each branch gets its own prefix, taken from a random id. So two branches almost
+                never use the same id.
+              </p>
+              <p>If they do, one command finds it after the merge.</p>
+            </>
+          }
+        >
+          <Code
+            name="ids from two branches"
+            lines={['D-7c1f-1', 'D-7c1f-2', 'D-a41c-1 # another branch']}
+          />
+        </Part>
+
+        <Part id="limits" title="Limits" text={<p>Know these before you start.</p>}>
+          <Points items={LIMITS} />
+        </Part>
+
+        <Part
           id="setup"
           title="Set it up"
           text={
             <>
               <p>
                 Run the first line in your terminal. Give the second one to your agent: it creates{' '}
-                <Name>.decisions/</Name> and adds a few lines to <Name>AGENTS.md</Name>.
+                <Name>.decisions/</Name>, adds a few lines to <Name>AGENTS.md</Name>, and tells
+                searches to skip replaced decisions.
               </p>
               <p>
                 It won’t make up decisions from the code you already have. It starts with the next
@@ -342,6 +371,6 @@ export default function DogmaDetailsRoute() {
           />
         </Part>
       </div>
-    </DogmaPage>
+    </ProductPage>
   )
 }

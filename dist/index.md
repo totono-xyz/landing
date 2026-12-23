@@ -1,40 +1,32 @@
 Nearshore agentic software factory
 
-# Ship your software faster, for less. You keep the product calls.
+# AI agents write the code. You decide how your business works.
 
-Our engineers in Argentina run AI coding agents on your code and check every change. You answer the product questions in one line. Work starts in days. You get a US contract, one invoice and one point of contact.
+When a business rule is unclear, our agents ask you. An engineer checks every change before you get it.
 
-[Email us](mailto:toni.tralice@totono.xyz)
+[Get a written price](mailto:toni.tralice@totono.xyz)
 
-[How price works](https://totono.xyz/#price)
-
-The founder replies within two business days. The first call and the written proposal are free.
+[How pricing works](https://totono.xyz/#price)
 
 - Engineers in Argentina
-- TOTONO LLC, Delaware
+- US contract
 - US Eastern hours
-- English and Spanish
 
-D-12A product decision
-
-Example
-
-The question
+Example: your agent asks
 
 A customer cancels after the order ships. What do they get back?
 
-- The full priceGain: Simple for the customer. Risk: The shop loses the shipping cost on each return.
-- The price without shippingAgent proposes · builtGain: A return costs the shop nothing. Risk: Some customers can find it unfair.
+- The price, minus shipping: your answer
+- The full price
 
-Your answer
+It becomes a rule in your code:
 
-Without shipping, yes.
+src/refund.ts
 
-Now it is a rule. Only a person can answer, and the code points to the decision:
-
-// Refund keeps the shipping cost (D-12)
-
-Example. Agents make their best call, build it and ask. You give the answer, and it stays in your project.
+```
+// A refund keeps the shipping cost (D-7c1f-1)
+return order.total - order.shipping;
+```
 
 Works with the AI tools your team uses
 - [Claude Code](https://claude.com/product/claude-code)
@@ -44,59 +36,55 @@ Works with the AI tools your team uses
 - Others on request
 
 How it works · what it costs
-## You know the price before any work starts.
+## US quality, at Argentina prices.
 
-Every project gets its own written proposal. It is free, and nothing starts until you agree to it.
+You get the price in writing before work starts. The first call and the proposal are free.
 
-- Email us: Tell us what you want built. We reply within two business days to set up a free call.
-- Get a written price: Scope, timeline and price, in writing. The proposal is free, and you decide before any work starts.
-- We connect to your tools: We get access to your code and the tools your team uses. Work starts in days.For engineers: Repo, CI, issue tracker, deploys.
-- You get checked work: AI agents build. An engineer checks every change. You answer the product questions.For engineers: Delivered as reviewed pull requests.
+- Email us: Tell us what you want built. We reply within two business days to set up a call.
+- Get a written price: Scope, timeline and price. You decide if we start.
+- Work starts in days: We connect to your code and to the tools your team uses.
+- You get checked work: Agents build. An engineer reviews. You get pull requests.
 
 ### Why it costs less
 
-Less than a US agency or an in-house team, for two plain reasons.
-
-Engineers in ArgentinaOur engineers work from Argentina, where costs are lower than in the US.
-
-AI agents do much of the workSo one engineer covers what usually takes several. Their time goes into checking the work.
-
-What you own and see
-## Your project stays in your hands.
-
-The work, the agent instructions and the decisions all live where you can see them: in your own repository.
-
-- The work lives in your codeEverything we build goes into your own code repository.
-- You see every changeEach change is visible to you, and an engineer has checked it first.For engineers: Reviewed pull requests in your repo.
-- The rules stay with your projectThe instructions our agents follow and the business decisions you make are plain files in your repository.For engineers: skilllib.json and decision files, next to your code.
-- A US contract, one invoiceYou sign with TOTONO LLC, a Delaware company, and get one invoice. We work US Eastern hours, in English or Spanish.
+- Engineers in Argentina: Costs are lower there than in the US.
+- AI agents do much of the work: One engineer covers what usually takes several.
 
 Our tools
-## Two tools that keep the agents on track.
+## Why our agents don’t guess.
 
-Our founder built them. We use them every day on client work.
+We built two tools for this, and we use them every day.
 
-### Every agent on your project follows the same instructions.
+### Dogma
 
-The instructions our agents use are versioned and kept with your project, so every agent works from the same ones.
+Every product decision is written down.
 
-skilllib · Open source (MIT). Agent skills managed like dependencies, pinned per repo in skilllib.json.
+Agents propose, build and ask. Your answer becomes a rule, and the code points to it.
 
-[GitHub](https://github.com/atralice/skillLib)[npm](https://www.npmjs.com/package/skilllib)
+[See Dogma](https://totono.xyz/dogma)[GitHub](https://github.com/atralice/dogma)
 
-### Every business decision is written down, and the code points to it.
+### skilllib
 
-Agents do not guess quietly. They propose, build and ask. Your answer becomes a rule that you can read later.
+Every agent follows the same instructions.
 
-Dogma · A pattern and one skill. Decisions are plain files in the repo; code names them, as in (D-12).
+Agent skills, managed like dependencies: versioned, and pinned in each repo. Open source.
 
-[Page](https://totono.xyz/dogma)[GitHub](https://github.com/atralice/dogma)
+[See skilllib](https://totono.xyz/skilllib)[GitHub](https://github.com/atralice/skillLib)[npm](https://www.npmjs.com/package/skilllib)
 
-One email to start
+## Your code and your decisions stay with you.
+
+- You see every change: Work lands in your own repository, as pull requests that an engineer already checked.
+- The rules stay with you: Agent instructions and your decisions are plain files you can read.
+- A US contract, one invoice: You sign with TOTONO LLC, in Delaware. We work US Eastern hours, in English or Spanish.
+
 ## Tell us what you want built.
+
+Get a price in writing. Send three lines: your product, what you need, and your deadline.
+
+[Email us](mailto:toni.tralice@totono.xyz)toni.tralice@totono.xyz
+
+### What happens next
 
 - We reply within two business days.
 - You get a free call.
 - You get a written proposal with the price.
-
-[Email us](mailto:toni.tralice@totono.xyz)toni.tralice@totono.xyz

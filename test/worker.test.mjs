@@ -71,7 +71,7 @@ test('Accept: text/markdown serves the markdown sibling with Vary: Accept', asyn
   const home = await get('/', 'text/markdown, text/html;q=0.8')
   assert.match(
     await home.text(),
-    /# Ship your software faster, for less\. You keep the product calls\./,
+    /# AI agents write the code\. You decide how your business works\./,
   )
 })
 
@@ -174,7 +174,7 @@ test('the worker still works with no analytics binding', async () => {
 })
 
 test('fonts get a one-year immutable cache; pages do not', async () => {
-  const font = await get('/fonts/manrope-var.woff2')
+  const font = await get('/fonts/atkinson-hyperlegible-next-var.woff2')
   assert.equal(font.status, 200)
   assert.equal(font.headers.get('cache-control'), 'public, max-age=31536000, immutable')
   const home = await get('/', CHROME)

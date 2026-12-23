@@ -8,14 +8,14 @@ import { OwnSection } from '@/components/own-section'
 
 export default function HomePage() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col overflow-x-clip">
       <TopNavBar />
 
-      <main className="flex-grow pt-[77px]">
+      <main className="flex-grow pt-(--nav)">
         <HeroSection />
         <ServicesSection />
-        <OwnSection />
         <ToolsSection />
+        <OwnSection />
         <ContactSection />
       </main>
 

@@ -1,28 +1,24 @@
 import type { ReactNode } from 'react'
 
 function Tool({
+  name,
   benefit,
   body,
-  name,
-  detail,
   links,
 }: {
+  name: string
   benefit: string
   body: string
-  name: string
-  detail: ReactNode
   links: ReactNode
 }) {
   return (
-    <article className="border-line bg-surface flex flex-col gap-3 rounded-[10px] border p-6 md:p-7">
-      <h3 className="font-display text-primary text-xl leading-snug font-extrabold">{benefit}</h3>
-      <p className="text-on-surface-variant leading-relaxed">{body}</p>
-      <div className="border-line-soft mt-auto flex flex-col gap-2 border-t pt-4">
-        <p className="text-muted text-sm leading-relaxed">
-          <span className="text-on-surface font-mono font-medium">{name}</span> · {detail}
-        </p>
-        <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold">{links}</p>
-      </div>
+    <article className="border-dark-line-strong flex flex-col border-t py-10 md:border-t-0 md:py-2 md:last:border-l md:last:pl-10">
+      <h3 className="text-[clamp(48px,7vw,92px)] leading-[0.95] font-extrabold tracking-[-0.035em]">
+        {name}
+      </h3>
+      <p className="mt-6 text-2xl leading-tight font-bold text-balance">{benefit}</p>
+      <p className="text-dark-body mt-2 mb-7 max-w-[440px]">{body}</p>
+      <p className="mt-auto flex flex-wrap gap-x-5 gap-y-1 font-semibold">{links}</p>
     </article>
   )
 }
@@ -33,7 +29,7 @@ function Out({ href, children }: { href: string; children: ReactNode }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-secondary underline-offset-4 hover:underline"
+      className="text-accent-on-dark underline-offset-4 hover:underline"
     >
       {children}
       <span aria-hidden="true"> ↗</span>
@@ -43,56 +39,44 @@ function Out({ href, children }: { href: string; children: ReactNode }) {
 
 function ToolsSection() {
   return (
-    <section id="tools" className="scroll-mt-20">
-      <div className="mx-auto max-w-6xl px-6 py-24">
-        <span className="text-secondary mb-3.5 block font-mono text-xs tracking-[0.14em] uppercase">
-          Our tools
-        </span>
-        <h2 className="font-display text-primary mb-4 max-w-[760px] text-[clamp(30px,3.6vw,44px)] leading-[1.08] font-extrabold tracking-[-0.03em]">
-          Two tools that keep the agents on track.
+    <section id="tools" className="bg-dark dark:border-line text-white dark:border-y">
+      <div className="mx-auto max-w-6xl px-6 py-14 sm:py-20 lg:py-24">
+        <span className="text-dark-muted mb-3 block">Our tools</span>
+        <h2 className="mb-3 text-[34px] leading-[1.08] font-extrabold tracking-[-0.03em] text-balance">
+          Why our agents don’t guess.
         </h2>
-        <p className="text-on-surface-variant mb-12 max-w-[640px] text-lg leading-relaxed">
-          Our founder built them. We use them every day on client work.
+        <p className="text-dark-body mb-12 text-xl">
+          We built two tools for this, and we use them every day.
         </p>
 
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-6">
+        <div className="grid md:grid-cols-2 md:gap-x-10">
           <Tool
-            benefit="Every agent on your project follows the same instructions."
-            body="The instructions our agents use are versioned and kept with your project, so every agent works from the same ones."
-            name="skilllib"
-            detail={
-              <>
-                Open source (MIT). Agent skills managed like dependencies, pinned per repo in{' '}
-                <code className="font-mono text-[0.92em]">skilllib.json</code>.
-              </>
-            }
+            name="Dogma"
+            benefit="Every product decision is written down."
+            body="Agents propose, build and ask. Your answer becomes a rule, and the code points to it."
             links={
               <>
-                <Out href="https://github.com/atralice/skillLib">GitHub</Out>
-                <Out href="https://www.npmjs.com/package/skilllib">npm</Out>
+                <a href="/dogma" className="text-accent-on-dark underline-offset-4 hover:underline">
+                  See Dogma
+                </a>
+                <Out href="https://github.com/atralice/dogma">GitHub</Out>
               </>
             }
           />
           <Tool
-            benefit="Every business decision is written down, and the code points to it."
-            body="Agents do not guess quietly. They propose, build and ask. Your answer becomes a rule that you can read later."
-            name="Dogma"
-            detail={
-              <>
-                A pattern and one skill. Decisions are plain files in the repo; code names them, as
-                in <code className="font-mono text-[0.92em]">(D-12)</code>.
-              </>
-            }
+            name="skilllib"
+            benefit="Every agent follows the same instructions."
+            body="Agent skills, managed like dependencies: versioned, and pinned in each repo. Open source."
             links={
               <>
                 <a
-                  href="/dogma"
-                  aria-label="Dogma page"
-                  className="text-secondary underline-offset-4 hover:underline"
+                  href="/skilllib"
+                  className="text-accent-on-dark underline-offset-4 hover:underline"
                 >
-                  Page
+                  See skilllib
                 </a>
-                <Out href="https://github.com/atralice/dogma">GitHub</Out>
+                <Out href="https://github.com/atralice/skillLib">GitHub</Out>
+                <Out href="https://www.npmjs.com/package/skilllib">npm</Out>
               </>
             }
           />
