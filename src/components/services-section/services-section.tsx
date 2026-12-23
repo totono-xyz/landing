@@ -1,114 +1,78 @@
 import { StepIcon } from './step-icons'
 
 const STEPS = [
-  [
-    'Email us',
-    'Tell us what you want built. We reply within two business days to set up a free call.',
-    null,
-  ],
-  [
-    'Get a written price',
-    'Scope, timeline and price, in writing. The proposal is free, and you decide before any work starts.',
-    null,
-  ],
-  [
-    'We connect to your tools',
-    'We get access to your code and the tools your team uses. Work starts in days.',
-    'Repo, CI, issue tracker, deploys.',
-  ],
-  [
-    'You get checked work',
-    'AI agents build. An engineer checks every change. You answer the product questions.',
-    'Delivered as reviewed pull requests.',
-  ],
+  ['Email us', 'Tell us what you want built. We reply within two business days to set up a call.'],
+  ['Get a written price', 'Scope, timeline and price. You decide if we start.'],
+  ['Work starts in days', 'We connect to your code and to the tools your team uses.'],
+  ['You get checked work', 'Agents build. An engineer reviews. You get pull requests.'],
 ] as const
 
 const REASONS = [
-  [
-    'Engineers in Argentina',
-    'Our engineers work from Argentina, where costs are lower than in the US.',
-  ],
-  [
-    'AI agents do much of the work',
-    'So one engineer covers what usually takes several. Their time goes into checking the work.',
-  ],
+  ['Engineers in Argentina', 'Costs are lower there than in the US.'],
+  ['AI agents do much of the work', 'One engineer covers what usually takes several.'],
 ] as const
+
+/** The dotted line from one drawing to the next. It stops at the end of a row. */
+const WIRE =
+  'sm:before:absolute sm:before:top-[72px] sm:before:left-[calc(50%+84px)] sm:before:w-[calc(100%-136px)] sm:before:border-t-[3px] sm:before:border-dotted sm:before:border-dot sm:last:before:hidden sm:max-lg:even:before:hidden'
 
 function ServicesSection() {
   return (
     <section
       id="price"
       aria-labelledby="price-title"
-      className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24"
+      className="mx-auto max-w-6xl px-6 py-20 lg:py-24"
     >
-      <span
-        id="how"
-        className="text-secondary mb-3.5 block scroll-mt-24 font-mono text-xs tracking-[0.14em] uppercase"
-      >
-        How it works · what it costs
-      </span>
-      <h2
-        id="price-title"
-        className="font-display text-primary mb-5 max-w-[700px] text-[clamp(32px,4vw,48px)] leading-[1.08] font-extrabold tracking-[-0.03em]"
-      >
-        You know the price before any work starts.
-      </h2>
-      <p className="text-on-surface-variant mb-14 max-w-[600px] text-lg leading-relaxed">
-        Every project gets its own written proposal. It is free, and nothing starts until you agree
-        to it.
-      </p>
-
-      <ol className="border-primary grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-x-7 border-t-2 pt-7">
-        {STEPS.map(([name, description, tech], i) => (
-          <li key={name} className="row-span-4 grid grid-rows-subgrid content-start gap-3 pb-8">
-            <div className="flex items-center gap-4">
-              <span aria-hidden="true" className="text-secondary font-mono text-sm">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <StepIcon index={i} />
-            </div>
-            <h3 className="font-display text-primary mt-3 text-[22px] leading-tight font-extrabold">
-              {name}
-              <span className="sr-only">: </span>
-            </h3>
-            <p className="text-on-surface-variant leading-relaxed">{description}</p>
-            <p className="text-muted font-mono text-xs leading-relaxed">
-              {tech && (
-                <>
-                  <span className="sr-only">For engineers: </span>
-                  {tech}
-                </>
-              )}
-            </p>
-          </li>
-        ))}
-      </ol>
-
-      <div className="border-primary bg-surface mt-4 grid gap-6 rounded-xl border-2 p-6 md:grid-cols-[1fr_1.4fr_1.4fr] md:gap-8 md:p-8">
-        <div className="flex flex-col gap-2">
-          <h3 className="font-display text-primary text-2xl leading-tight font-extrabold">
-            Why it costs less
-          </h3>
-          <p className="text-on-surface-variant leading-relaxed">
-            Less than a US agency or an in-house team, for two plain reasons.
+      <div className="grid gap-x-14 gap-y-10 lg:grid-cols-[1.35fr_1fr] lg:gap-y-14">
+        <div>
+          <span id="how" className="text-muted mb-3 block scroll-mt-10">
+            How it works · what it costs
+          </span>
+          <h2
+            id="price-title"
+            className="mb-4 text-[clamp(34px,4.4vw,56px)] leading-[1] font-extrabold tracking-[-0.04em] text-balance"
+          >
+            You know the price before any work starts.
+          </h2>
+          <p className="text-on-surface-variant text-xl text-pretty">
+            The first call and the written proposal are free.
           </p>
         </div>
-        {REASONS.map(([title, body], i) => (
-          <div key={title} className="border-line flex gap-4 md:border-l md:pl-8">
-            <span
-              aria-hidden="true"
-              className="bg-highlight text-secondary font-display flex size-9 shrink-0 items-center justify-center rounded-full text-base font-extrabold"
-            >
-              {i + 1}
-            </span>
-            <div className="flex flex-col gap-1">
-              <h4 className="font-display text-primary text-lg leading-tight font-extrabold">
-                {title}
-              </h4>
-              <p className="text-on-surface-variant leading-relaxed">{body}</p>
-            </div>
-          </div>
-        ))}
+
+        <ol className="grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:col-span-2 lg:row-start-2 lg:grid-cols-4">
+          {STEPS.map(([name, description], i) => (
+            <li key={name} className={`relative flex gap-4 sm:block sm:text-center ${WIRE}`}>
+              <StepIcon index={i} />
+              <div>
+                <h3 className="text-[21px] leading-tight font-extrabold tracking-[-0.02em] sm:mt-4">
+                  <span aria-hidden="true" className="text-secondary">
+                    {i + 1}.{' '}
+                  </span>
+                  {name}
+                  <span className="sr-only">: </span>
+                </h3>
+                <p className="text-on-surface-variant mx-auto mt-1.5 text-pretty sm:max-w-[270px]">
+                  {description}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div className="border-line lg:col-start-2 lg:row-start-1 lg:border-l lg:pl-10">
+          <h3 className="text-muted">Why it costs less</h3>
+          <ul className="mt-3 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-1">
+            {REASONS.map(([title, body]) => (
+              <li key={title}>
+                <p className="text-[21px] leading-tight font-extrabold tracking-[-0.02em]">
+                  {title}
+                  <span className="sr-only">: </span>
+                </p>
+                <p className="text-on-surface-variant mt-1">{body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )

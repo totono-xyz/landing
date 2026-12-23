@@ -42,7 +42,7 @@ export function prerender(): Plugin {
         const render = (
           route: string,
           name: string,
-          { title, description, font }: { title: string; description: string; font?: string },
+          { title, description }: { title: string; description: string },
         ) => {
           const url = SITE_URL + route
           const body = renderToString(createElement(App, { path: route }))
@@ -54,14 +54,6 @@ export function prerender(): Plugin {
               /(<link rel="alternate" type="text\/markdown" href=")[^"]*(")/,
               `$1${SITE_URL}/${name}.md$2`,
             )
-          if (font) {
-            html = html
-              .replace(/\s*<link\s+rel="preload"[^>]*>/g, '')
-              .replace(
-                '</title>',
-                `</title>\n    <link rel="preload" href="${font}" as="font" type="font/woff2" crossorigin />`,
-              )
-          }
           html = setMeta(html, 'name="description"', description)
           html = setMeta(html, 'property="og:url"', url)
           html = setMeta(html, 'property="og:title"', title)

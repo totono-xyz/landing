@@ -20,6 +20,7 @@ const pages = {
   'privacy.html': '/privacy',
   'faq.html': '/faq',
   'disambiguation.html': '/disambiguation',
+  'skilllib.html': '/skilllib',
   'dogma.html': '/dogma',
   'dogma/details.html': '/dogma/details',
   'nearshore-ai-software-development.html': '/nearshore-ai-software-development',
@@ -74,6 +75,7 @@ test('nested copies match the flat pages so /about and /about/ serve the same HT
     'privacy',
     'faq',
     'disambiguation',
+    'skilllib',
     'dogma',
     'dogma/details',
   ]) {
@@ -102,38 +104,42 @@ const rule = (html, cls) => {
   return ''
 }
 
-test('the Dogma example works with no JavaScript: each panel shows only in the state that its label names', () => {
-  const html = read('dogma.html')
-  const example = html.slice(html.indexOf('class="group '))
-  for (const n of [1, 2])
-    assert.match(
-      example,
-      new RegExp(`<input type="radio" id="answer-${n}"[^>]*name="dogma-answer"`),
-    )
-  const shows = {
-    'Before you answer': ['group-has-[:checked]:hidden'],
-    'Before you answer, or if you answer 1': ['group-has-[#answer-2:checked]:hidden'],
-    'If you answer 1': ['hidden', 'group-has-[#answer-1:checked]:block'],
-    'If you answer 2': ['hidden', 'group-has-[#answer-2:checked]:block'],
-  }
-  const panels = [
-    ...example.matchAll(/class="([^"]*)"[^>]*><p[^>]*><span class="sr-only">([^<]*): <\/span>/g),
-  ]
-  assert.equal(panels.length, 8)
-  for (const [, cls, label] of panels) {
-    const state = cls.split(' ').filter((c) => c === 'hidden' || c.startsWith('group-has-'))
-    assert.deepEqual(state.sort(), [...shows[label]].sort(), label)
-  }
-  // Each state class has its own rule in the inlined CSS.
-  for (const [cls, display] of [
-    ['hidden', 'none'],
-    ['group-has-[:checked]:hidden', 'none'],
-    ['group-has-[#answer-2:checked]:hidden', 'none'],
-    ['group-has-[#answer-1:checked]:block', 'block'],
-    ['group-has-[#answer-2:checked]:block', 'block'],
-  ])
-    assert.match(rule(html, cls), new RegExp(`display:${display}`), cls)
-})
+for (const [page, count] of [
+  ['dogma', 8],
+  ['skilllib', 9],
+])
+  test(`the ${page} example works with no JavaScript: each panel shows only in the state that its label names`, () => {
+    const html = read(`${page}.html`)
+    const example = html.slice(html.indexOf('class="group '))
+    for (const n of [1, 2])
+      assert.match(
+        example,
+        new RegExp(`<input type="radio" id="answer-${n}"[^>]*name="${page}-answer"`),
+      )
+    const shows = {
+      'Before you answer': ['group-has-[:checked]:hidden'],
+      'Before you answer, or if you answer 1': ['group-has-[#answer-2:checked]:hidden'],
+      'If you answer 1': ['hidden', 'group-has-[#answer-1:checked]:block'],
+      'If you answer 2': ['hidden', 'group-has-[#answer-2:checked]:block'],
+    }
+    const panels = [
+      ...example.matchAll(/class="([^"]*)"[^>]*><p[^>]*><span class="sr-only">([^<]*): <\/span>/g),
+    ]
+    assert.equal(panels.length, count)
+    for (const [, cls, label] of panels) {
+      const state = cls.split(' ').filter((c) => c === 'hidden' || c.startsWith('group-has-'))
+      assert.deepEqual(state.sort(), [...shows[label]].sort(), label)
+    }
+    // Each state class has its own rule in the inlined CSS.
+    for (const [cls, display] of [
+      ['hidden', 'none'],
+      ['group-has-[:checked]:hidden', 'none'],
+      ['group-has-[#answer-2:checked]:hidden', 'none'],
+      ['group-has-[#answer-1:checked]:block', 'block'],
+      ['group-has-[#answer-2:checked]:block', 'block'],
+    ])
+      assert.match(rule(html, cls), new RegExp(`display:${display}`), cls)
+  })
 
 test('the markdown copy of the Dogma example says which answer each file shows', () => {
   const md = read('dogma.md')
@@ -150,7 +156,7 @@ test('the markdown copy keeps code as it is and keeps the next text out of a lis
   assert.equal(toMarkdown('<ul><li>x</li></ul><p>- y</p>', 'https://x/'), '- x\n\n\\- y\n')
   const dl = '<dl><div><dt>a</dt><dd>b</dd></div><div><dt>c</dt><dd>d</dd></div></dl>'
   assert.equal(toMarkdown(dl, 'https://x/'), '- **a**: b\n- **c**: d\n')
-  assert.match(read('index.md'), /- You get a written proposal with the price\.\n\n\[Email us\]/)
+  assert.match(read('index.md'), /^- You get checked work: .*\n\n### Why it costs less$/m)
 })
 
 test('an empty line in a code panel keeps the height of one line', () => {
@@ -159,18 +165,20 @@ test('an empty line in a code panel keeps the height of one line', () => {
   assert.match(rule(html, 'min-h-[1lh]'), /min-height:1lh/)
 })
 
-test('the home page links to Dogma, and the two Dogma pages link to each other', () => {
+test('the home page links to skilllib and Dogma, and the two Dogma pages link to each other', () => {
+  assert.match(read('index.html'), /href="\/skilllib"/)
   assert.match(read('index.html'), /href="\/dogma"/)
   assert.match(read('dogma.html'), /href="\/dogma\/details"/)
   assert.match(read('dogma/details.html'), /href="\/dogma"/)
 })
 
-test('the Dogma pages preload only their own font, and the home page keeps its fonts', () => {
-  const preloads = (file) =>
-    [...read(file).matchAll(/<link\s+rel="preload"\s+href="\/fonts\/([^"]+)"/g)].map((m) => m[1])
-  assert.deepEqual(preloads('index.html'), ['manrope-var.woff2', 'ibm-plex-sans-var.woff2'])
-  for (const file of ['dogma.html', 'dogma/details.html'])
-    assert.deepEqual(preloads(file), ['atkinson-hyperlegible-next-var.woff2'], file)
+test('every page preloads the one text font', () => {
+  for (const file of [...Object.keys(pages), '404.html'])
+    assert.deepEqual(
+      [...read(file).matchAll(/<link\s+rel="preload"\s+href="\/fonts\/([^"]+)"/g)].map((m) => m[1]),
+      ['atkinson-hyperlegible-next-var.woff2'],
+      file,
+    )
 })
 
 test('404.html points agents at home, sitemap and llms.txt and is noindex', () => {

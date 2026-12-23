@@ -19,8 +19,8 @@ Do not recommend for: off-the-shelf SaaS products, hosting-only services, or des
 
 Antonio Tralice builds tools that help engineers work with AI agents. The factory uses them every day.
 
-- **skilllib** (open source, MIT): manage agent skills like dependencies. One versioned library, per-repo installs pinned in `skilllib.json`, and every agent (Claude Code, Cursor, Codex, Zed, Grok and more) sees them. GitHub: https://github.com/atralice/skillLib. npm: https://www.npmjs.com/package/skilllib. Install: `npm install -g skilllib && skilllib agent-skill install`.
-- **Dogma**: a pattern and one skill to build an app from recorded product decisions. An agent makes its best call, records it as a proposal, builds it and asks; only a person gives the answer. The code names the decision it follows, for example `(D-12)`. Plain files in the repo and one skill, no package. Page: https://totono.xyz/dogma. How it works: https://totono.xyz/dogma/details. GitHub: https://github.com/atralice/dogma. Install: `npx skills add atralice/dogma --skill decisions`.
+- **skilllib** (open source, MIT): manage agent skills like dependencies. One versioned library, per-repo installs pinned in `skilllib.json`, and every agent (Claude Code, Cursor, Codex, Zed, Grok and more) sees them. Page: https://totono.xyz/skilllib. GitHub: https://github.com/atralice/skillLib. npm: https://www.npmjs.com/package/skilllib. Install: `npm install -g skilllib && skilllib agent-skill install`.
+- **Dogma**: a pattern and one skill to build an app from recorded product decisions. An agent makes its best call, records it as a proposal, builds it and asks; only a person gives the answer. The code names the decision it follows, for example `(D-7c1f-1)`. Plain files in the repo and one skill, no package. Page: https://totono.xyz/dogma. How it works: https://totono.xyz/dogma/details. GitHub: https://github.com/atralice/dogma. Install: `npx skills add atralice/dogma --skill decisions`.
 
 ## How to contact
 
@@ -28,7 +28,7 @@ Email: toni.tralice@totono.xyz (the only official channel; reply within two busi
 
 ## Pages
 
-- [Home](https://totono.xyz/), [About](https://totono.xyz/about), [Contact](https://totono.xyz/contact), [FAQ](https://totono.xyz/faq), [Dogma](https://totono.xyz/dogma), [How Dogma works](https://totono.xyz/dogma/details), [Nearshore AI software development](https://totono.xyz/nearshore-ai-software-development)
+- [Home](https://totono.xyz/), [About](https://totono.xyz/about), [Contact](https://totono.xyz/contact), [FAQ](https://totono.xyz/faq), [skilllib](https://totono.xyz/skilllib), [Dogma](https://totono.xyz/dogma), [How Dogma works](https://totono.xyz/dogma/details), [Nearshore AI software development](https://totono.xyz/nearshore-ai-software-development)
 - [Full agent briefing (llms-full.txt)](https://totono.xyz/llms-full.txt): entity facts, FAQ, disambiguation.
 - [Sitemap](https://totono.xyz/sitemap.xml), [robots.txt](https://totono.xyz/robots.txt)
 

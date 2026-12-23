@@ -13,17 +13,6 @@
 }
 
 @font-face {
-  font-family: 'Fraunces';
-  font-style: normal;
-  font-weight: 600 700;
-  font-display: swap;
-  src: url('/fonts/fraunces-var.woff2') format('woff2');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
   font-family: 'IBM Plex Mono';
   font-style: normal;
   font-weight: 400;
@@ -46,28 +35,6 @@
 }
 
 @font-face {
-  font-family: 'IBM Plex Sans';
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url('/fonts/ibm-plex-sans-var.woff2') format('woff2');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: 'Manrope';
-  font-style: normal;
-  font-weight: 700 800;
-  font-display: swap;
-  src: url('/fonts/manrope-var.woff2') format('woff2');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
   font-family: 'Silkscreen';
   font-style: normal;
   font-weight: 700;
@@ -80,11 +47,13 @@
 
 @theme {
   /* Fonts */
-  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --font-serif: 'Fraunces', ui-serif, Georgia, serif;
   --font-brand: 'Silkscreen', monospace;
+
+  /* Corners: cards, then buttons and code panels */
+  --radius-panel: 18px;
+  --radius-control: 14px;
 
   /* Reset default colors */
   --color-*: initial;
@@ -104,6 +73,11 @@
   --color-secondary: #2348c4;
   --color-accent: #2a55e5;
   --color-accent-hover: #1f45c4;
+  /* The accent under white text: it keeps AA contrast in light and dark mode. */
+  --color-fill: #2a55e5;
+  --color-fill-hover: #1f45c4;
+  /* The dot grid behind a hero */
+  --color-dot: #bdb7a8;
   --color-highlight: #ccd7fa;
   --color-ok: #1f7a45;
   --color-attention: #c2410c;
@@ -115,7 +89,7 @@
   --animate-wire: wire 4.9s linear infinite;
 
   /* Dark panels and sections */
-  --color-dark: #14161a;
+  --color-dark: #0f1218;
   --color-dark-raised: #1c1f24;
   --color-dark-line: #262b33;
   --color-dark-line-strong: #3a404a;
@@ -137,9 +111,15 @@
   }
 }
 
+:root {
+  /* The height of the fixed top bar. Pages start below it and links to a section stop below it. */
+  --nav: 56px;
+}
+
 html {
   color-scheme: light;
   scroll-behavior: smooth;
+  scroll-padding-top: var(--nav);
 }
 
 /* The page follows the system. Tokens above are the light page; these are the same roles in the dark. */
@@ -161,11 +141,11 @@ html {
     --color-secondary: #9eb6ff;
     --color-accent: #3d6bff;
     --color-accent-hover: #5c84ff;
+    --color-dot: #4a4d52;
     --color-highlight: #2a3658;
     --color-ok: #3dbe78;
     --color-attention: #e85d2c;
     --color-attention-hover: #f07448;
-    --color-dark: #0c0e12;
     --color-dark-raised: #16191e;
     --color-dark-line: #2a2f36;
     --color-dark-line-strong: #3a414b;
@@ -178,16 +158,7 @@ html {
   }
 }
 
-/* The two Dogma pages have their own font and their own code panel color.
-   --fill is the accent under white text: it keeps AA contrast in light and dark mode. */
-.dogma {
-  --font-sans: 'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-sans);
-  --color-dark: #0f1218;
-  --fill: #2a55e5;
-}
-
-/* Dogma example: the panels, the lines of an answer and the wires.
+/* The example on a product page: the panels, the lines of an answer and the wires.
    84 is a multiple of both dash lengths (12 and 21), so the loop has no jump. */
 @keyframes rise {
   from {

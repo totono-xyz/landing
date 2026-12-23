@@ -28,8 +28,8 @@
 
 Antonio Tralice builds tools that help engineers work with AI agents. The factory uses them every day.
 
-- **skilllib** (open source, MIT): manage agent skills like dependencies. One versioned library, per-repo installs pinned in `skilllib.json`, and every agent (Claude Code, Cursor, Codex, Zed, Grok and more) sees them. GitHub: https://github.com/atralice/skillLib. npm: https://www.npmjs.com/package/skilllib. Install: `npm install -g skilllib && skilllib agent-skill install`.
-- **Dogma**: a pattern and one skill to build an app from recorded product decisions. An agent makes its best call, records it as a proposal, builds it and asks; only a person gives the answer. The code names the decision it follows, for example `(D-12)`. Plain files in the repo and one skill, no package. Page: https://totono.xyz/dogma. How it works: https://totono.xyz/dogma/details. GitHub: https://github.com/atralice/dogma. Install: `npx skills add atralice/dogma --skill decisions`.
+- **skilllib** (open source, MIT): manage agent skills like dependencies. One versioned library, per-repo installs pinned in `skilllib.json`, and every agent (Claude Code, Cursor, Codex, Zed, Grok and more) sees them. Page: https://totono.xyz/skilllib. GitHub: https://github.com/atralice/skillLib. npm: https://www.npmjs.com/package/skilllib. Install: `npm install -g skilllib && skilllib agent-skill install`.
+- **Dogma**: a pattern and one skill to build an app from recorded product decisions. An agent makes its best call, records it as a proposal, builds it and asks; only a person gives the answer. The code names the decision it follows, for example `(D-7c1f-1)`. Plain files in the repo and one skill, no package. Page: https://totono.xyz/dogma. How it works: https://totono.xyz/dogma/details. GitHub: https://github.com/atralice/dogma. Install: `npx skills add atralice/dogma --skill decisions`.
 
 ## Who Totono is for
 
@@ -80,7 +80,7 @@ A: A free call, then a written proposal with scope, timeline and price. No publi
 
 All pages are available as HTML and markdown (send `Accept: text/markdown` or append `.md` to the URL).
 
-- [Home](https://totono.xyz/), [About](https://totono.xyz/about), [Contact](https://totono.xyz/contact), [FAQ](https://totono.xyz/faq), [Dogma](https://totono.xyz/dogma), [How Dogma works](https://totono.xyz/dogma/details)
+- [Home](https://totono.xyz/), [About](https://totono.xyz/about), [Contact](https://totono.xyz/contact), [FAQ](https://totono.xyz/faq), [skilllib](https://totono.xyz/skilllib), [Dogma](https://totono.xyz/dogma), [How Dogma works](https://totono.xyz/dogma/details)
 - [Nearshore AI software development](https://totono.xyz/nearshore-ai-software-development), [Disambiguation](https://totono.xyz/disambiguation), [Privacy](https://totono.xyz/privacy)
 - [Sitemap](https://totono.xyz/sitemap.xml), [robots.txt](https://totono.xyz/robots.txt)
 

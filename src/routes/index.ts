@@ -9,6 +9,7 @@ import HomePage from '@/routes/home'
 import NearshorePage from '@/routes/nearshore-ai-software-development'
 import NotFoundPage from '@/routes/not-found'
 import PrivacyPage from '@/routes/privacy'
+import SkilllibPage from '@/routes/skilllib'
 
 export const SITE_URL = 'https://totono.xyz'
 
@@ -16,11 +17,7 @@ type Route = {
   title: string
   description: string
   Component: ComponentType
-  /** The one font file to preload, in place of the fonts in index.html. */
-  font?: string
 }
-
-const DOGMA_FONT = '/fonts/atkinson-hyperlegible-next-var.woff2'
 
 export const routes: Record<string, Route> = {
   '/': {
@@ -35,19 +32,23 @@ export const routes: Record<string, Route> = {
       'One engineer and a fleet of agents on your codebase, run on the AI tools we build (skilllib, Dogma). Engineers in Argentina, a US company. Led by Antonio Tralice (YC S20).',
     Component: AboutPage,
   },
+  '/skilllib': {
+    title: 'skilllib: manage agent skills like dependencies | Totono',
+    description:
+      'One library for all your agent skills. Each repo gets only the ones it needs, pinned to a version, and every agent you use can see them. Open source.',
+    Component: SkilllibPage,
+  },
   '/dogma': {
     title: 'Dogma: build an app from decisions | Totono',
     description:
       'A skill for coding agents. Your agent writes down the product decisions it makes, then asks you about them. Your answer becomes a rule.',
     Component: DogmaPage,
-    font: DOGMA_FONT,
   },
   '/dogma/details': {
     title: 'How Dogma works | Totono',
     description:
       'The skill, the decision file, the link to the code and the question you get at the end: how Dogma keeps product decisions in your repo.',
     Component: DogmaDetailsPage,
-    font: DOGMA_FONT,
   },
   '/nearshore-ai-software-development': {
     title: 'Nearshore AI software development from Argentina | Totono',

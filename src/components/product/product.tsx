@@ -1,39 +1,110 @@
 import { Fragment, type ReactNode } from 'react'
+import { Footer } from '@/components/footer'
 import { TopNavBar } from '@/components/top-nav-bar'
 import { cn } from '@/utils/cn'
 
-// The parts that the two Dogma pages share: /dogma and /dogma/details.
-
-export const REPO = 'https://github.com/atralice/dogma'
-export const ID = 'D-7c1f-1'
+// The parts that the product pages (skilllib and Dogma) and the home page share.
 
 export const CARD =
-  'rounded-[18px] bg-white shadow-[0_1px_2px_rgba(20,22,26,0.06),0_24px_48px_-20px_rgba(20,22,26,0.22)] dark:bg-surface dark:ring-1 dark:ring-line'
+  'rounded-panel bg-white shadow-[0_1px_2px_rgba(20,22,26,0.06),0_24px_48px_-20px_rgba(20,22,26,0.22)] dark:bg-surface dark:ring-1 dark:ring-line'
 export const BUTTON =
-  'text-primary inline-flex min-h-[54px] items-center rounded-[14px] bg-white px-[22px] font-bold shadow-[0_0_0_1px_rgba(20,22,26,0.1),0_8px_16px_-6px_rgba(20,22,26,0.18)] hover:text-secondary dark:bg-surface dark:ring-1 dark:ring-line'
+  'text-primary inline-flex min-h-[54px] items-center rounded-control bg-white px-[22px] font-bold shadow-[0_0_0_1px_rgba(20,22,26,0.1),0_8px_16px_-6px_rgba(20,22,26,0.18)] hover:text-secondary dark:bg-surface dark:ring-1 dark:ring-line'
 export const NOTE = 'text-muted text-base leading-[1.45]'
 
-export function DogmaPage({
-  children,
-  link,
-}: {
-  children: ReactNode
-  link: { href: string; text: string }
-}) {
+/** The dot grid behind a hero. Its parent is `relative`. */
+export const Dots = () => (
+  <span
+    aria-hidden="true"
+    className="absolute! -inset-x-16 -inset-y-10 -z-1 bg-[radial-gradient(var(--color-dot)_1.3px,transparent_1.3px)] [mask-image:radial-gradient(34%_52%_at_68%_48%,#000_20%,transparent_100%)] bg-size-[26px_26px]"
+  />
+)
+
+export function ProductPage({ children, links }: { children: ReactNode; links: ReactNode }) {
   return (
-    <div className="dogma text-on-surface flex min-h-screen flex-col overflow-x-clip font-sans text-lg leading-normal">
+    <div className="flex min-h-screen flex-col overflow-x-clip">
       <TopNavBar />
-      <main className="flex-grow pt-[77px]">{children}</main>
-      <footer className="text-muted mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-7 gap-y-3 px-6 py-9 text-base">
-        <p>&copy; {new Date().getFullYear()} TOTONO LLC. Registered in Delaware.</p>
-        <nav className="[&_a]:text-primary flex flex-wrap gap-x-6 gap-y-2 [&_a]:py-2 [&_a]:underline">
-          <a href={link.href}>{link.text}</a>
-          <a href={REPO}>GitHub</a>
-        </nav>
-      </footer>
+      <main className="flex-grow pt-(--nav)">{children}</main>
+      <Footer>{links}</Footer>
     </div>
   )
 }
+
+export function ProductHero({
+  name,
+  title,
+  text,
+  command,
+  repo,
+  note,
+}: {
+  name: string
+  title: ReactNode
+  text: string
+  command: string
+  repo: string
+  note: string
+}) {
+  return (
+    <div className="relative isolate flex flex-col items-start">
+      <Dots />
+      <p className="text-secondary font-semibold">{name} · by Totono</p>
+      <h1 className="mt-3 text-[clamp(38px,5.6vw,68px)] leading-[1] font-extrabold tracking-[-0.045em] text-balance">
+        {title}
+      </h1>
+      <p className="text-on-surface-variant mt-4 max-w-[680px] text-xl text-pretty">{text}</p>
+      <div className="mt-6 flex max-w-full flex-wrap gap-3">
+        <pre
+          tabIndex={0}
+          className="bg-dark text-on-dark dark:ring-dark-line rounded-control max-w-full overflow-x-auto px-5 py-4 font-mono text-[15px] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_14px_28px_-10px_rgba(15,18,24,0.5)] dark:ring-1"
+        >
+          <Command prompt="$">{command}</Command>
+        </pre>
+        <a href={repo} className={BUTTON}>
+          {name} on GitHub
+        </a>
+      </div>
+      <p className="text-muted mt-3.5 text-base">{note}</p>
+    </div>
+  )
+}
+
+/** The dark band of a page: a title on the left, its text on the right, and the content below. */
+export function DarkBand({
+  id,
+  title,
+  text,
+  children,
+}: {
+  id?: string
+  title: string
+  text: ReactNode
+  children: ReactNode
+}) {
+  return (
+    <section id={id} className="bg-dark dark:border-line text-white dark:border-y">
+      <div className="mx-auto flex max-w-6xl flex-col gap-12 px-6 py-20 lg:gap-14 lg:py-24">
+        <div className="grid items-end gap-x-14 gap-y-6 lg:grid-cols-2">
+          <h2 className="text-[clamp(34px,4.4vw,56px)] leading-[1] font-extrabold tracking-[-0.04em] text-balance">
+            {title}
+          </h2>
+          <p className="text-dark-body text-xl text-pretty">{text}</p>
+        </div>
+        {children}
+      </div>
+    </section>
+  )
+}
+
+/** The speaker of a step in a thread. */
+export const Who = ({ children }: { children: string }) => (
+  <p className="text-dark-body text-base font-semibold">
+    {children}
+    <span className="sr-only">: </span>
+  </p>
+)
+
+export const BEFORE = { tone: 'text-dark-body', dashed: true }
+export const AFTER = { tone: 'text-accent-on-dark' }
 
 /** A string gets its colors from `paint`. `add` and `del` make the panel a diff. */
 export type Line = ReactNode | { add: string } | { del: string }
@@ -44,7 +115,7 @@ const isDiff = (line: Line): line is { add: string } | { del: string } =>
 const withIds = (text: string) =>
   text.split(/(D-[0-9a-f]{4}-\d+)/).map((part, i) =>
     i % 2 ? (
-      <span key={i} className="text-[#a9bcff]">
+      <span key={i} className="text-accent-on-dark">
         {part}
       </span>
     ) : (
@@ -82,7 +153,7 @@ export function Code({
   return (
     <div
       className={cn(
-        'bg-dark text-on-dark dark:ring-dark-line min-w-0 overflow-hidden rounded-[14px] font-mono text-sm dark:ring-1',
+        'bg-dark text-on-dark dark:ring-dark-line rounded-control min-w-0 overflow-hidden font-mono text-sm dark:ring-1',
         className,
       )}
     >
@@ -169,5 +240,33 @@ export function Step({
       </span>
       <div className={cn(!last && 'pb-6')}>{children}</div>
     </li>
+  )
+}
+
+/** One part of a page: the title and its text on the left, what it shows on the right. */
+export function Part({
+  id,
+  title,
+  text,
+  children,
+}: {
+  id: string
+  title: string
+  text: ReactNode
+  children: ReactNode
+}) {
+  return (
+    <section
+      id={id}
+      className="border-line mt-12 grid gap-x-16 gap-y-6 border-t pt-10 lg:mt-16 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:pt-14"
+    >
+      <div className="text-on-surface-variant flex min-w-0 flex-col gap-4 text-pretty">
+        <h2 className="text-primary text-[34px] leading-[1.08] font-extrabold tracking-[-0.03em] text-balance">
+          {title}
+        </h2>
+        {text}
+      </div>
+      <div className="flex min-w-0 flex-col gap-[18px]">{children}</div>
+    </section>
   )
 }

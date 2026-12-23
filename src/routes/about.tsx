@@ -21,8 +21,8 @@ export default function AboutPage() {
       </p>
       <ul>
         <li>
-          <a href="https://github.com/atralice/skillLib">skilllib</a> (open source): manage agent
-          skills like dependencies. One library, per-repo installs, and every agent sees them.
+          <a href="/skilllib">skilllib</a> (open source): manage agent skills like dependencies. One
+          library, per-repo installs, and every agent sees them.
         </li>
         <li>
           <a href="/dogma">Dogma</a>: a pattern and one skill to build an app from recorded product

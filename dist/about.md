@@ -11,7 +11,7 @@ Human attention is the scarce asset now. We point it at the product decisions th
 
 Antonio Tralice builds tools that help engineers work with AI agents. The factory uses them every day.
 
-- [skilllib](https://github.com/atralice/skillLib) (open source): manage agent skills like dependencies. One library, per-repo installs, and every agent sees them.
+- [skilllib](https://totono.xyz/skilllib) (open source): manage agent skills like dependencies. One library, per-repo installs, and every agent sees them.
 - [Dogma](https://totono.xyz/dogma): a pattern and one skill to build an app from recorded product decisions. Agents propose, a person answers, and the code names the decision it follows.
 
 They work with Claude Code, Codex, Cursor, Grok and other agents.

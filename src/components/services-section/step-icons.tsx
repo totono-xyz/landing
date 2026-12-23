@@ -125,10 +125,10 @@ function Proposal() {
 
 export const STEP_ICONS = [Conversation, Proposal, UnderstandCode, Control]
 
-/** Nudges each drawing so its bounding box sits in the middle of the 64×64 box. */
+/** Nudges each drawing so its bounding box sits in the middle of the 64×64 view box. */
 const OFFSETS = [
   [0, -1.5],
-  [1, 0],
+  [-2, 0],
   [0, -1],
   [1, 0.5],
 ]
@@ -137,15 +137,14 @@ export function StepIcon({ index }: { index: number }) {
   const Icon = STEP_ICONS[index]
   const [dx, dy] = OFFSETS[index]
   return (
-    <div
-      className="border-line bg-surface grid size-20 place-items-center rounded-xl border"
+    <svg
       aria-hidden="true"
+      viewBox="0 0 64 64"
+      className="size-20 shrink-0 overflow-visible sm:mx-auto sm:size-36"
     >
-      <svg viewBox="0 0 64 64" className="size-[68px] overflow-visible">
-        <g transform={`translate(${dx} ${dy})`}>
-          <Icon />
-        </g>
-      </svg>
-    </div>
+      <g transform={`translate(${dx} ${dy})`}>
+        <Icon />
+      </g>
+    </svg>
   )
 }

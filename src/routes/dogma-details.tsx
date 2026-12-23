@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react'
-import { CARD, Code, Command, DogmaPage, ID, NOTE, REPO, Step } from '@/components/dogma'
+import { CARD, Code, Command, NOTE, Part, ProductPage, Step } from '@/components/product'
+import { ID, REPO } from '@/routes/dogma'
 
 // The technical page of Dogma. The facts come from skills/decisions/SKILL.md in
 // github.com/atralice/dogma. When that file changes, check this page.
@@ -93,33 +93,6 @@ const LIST = [
   'sign-in | D-c20f-1 | How a customer signs in | email-link',
 ]
 
-function Part({
-  id,
-  title,
-  text,
-  children,
-}: {
-  id: string
-  title: string
-  text: ReactNode
-  children: ReactNode
-}) {
-  return (
-    <section
-      id={id}
-      className="border-line mt-12 grid scroll-mt-20 gap-x-16 gap-y-6 border-t pt-10 lg:mt-16 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:pt-14"
-    >
-      <div className="text-on-surface-variant flex min-w-0 flex-col gap-4 text-pretty">
-        <h2 className="text-primary text-[34px] leading-[1.08] font-extrabold tracking-[-0.03em] text-balance">
-          {title}
-        </h2>
-        {text}
-      </div>
-      <div className="flex min-w-0 flex-col gap-[18px]">{children}</div>
-    </section>
-  )
-}
-
 const Name = ({ children }: { children: string }) => (
   <code className="font-mono text-[0.9em]">{children}</code>
 )
@@ -127,14 +100,21 @@ const LINK = 'text-secondary font-semibold underline'
 
 export default function DogmaDetailsRoute() {
   return (
-    <DogmaPage link={{ href: '/dogma', text: 'Back to Dogma' }}>
-      <div className="mx-auto max-w-6xl px-6 pt-14 pb-22">
+    <ProductPage
+      links={
+        <>
+          <a href="/dogma">Back to Dogma</a>
+          <a href={REPO}>Dogma on GitHub</a>
+        </>
+      }
+    >
+      <div className="mx-auto max-w-6xl px-6 pt-6 pb-22">
         <p>
           <a href="/dogma" className={`${LINK} inline-flex min-h-11 items-center`}>
             ← Back to Dogma
           </a>
         </p>
-        <h1 className="mt-5 text-[clamp(42px,6vw,76px)] leading-[0.96] font-extrabold tracking-[-0.045em] text-balance">
+        <h1 className="mt-3 text-[clamp(38px,5.6vw,68px)] leading-[1] font-extrabold tracking-[-0.045em] text-balance">
           How Dogma works.
         </h1>
         <p className="text-on-surface-variant mt-[22px] max-w-[660px] text-[21px] text-pretty">
@@ -342,6 +322,6 @@ export default function DogmaDetailsRoute() {
           />
         </Part>
       </div>
-    </DogmaPage>
+    </ProductPage>
   )
 }
