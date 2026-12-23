@@ -7,8 +7,12 @@ import { cn } from '@/utils/cn'
 
 export const CARD =
   'rounded-panel bg-white shadow-[0_1px_2px_rgba(20,22,26,0.06),0_24px_48px_-20px_rgba(20,22,26,0.22)] dark:bg-surface dark:ring-1 dark:ring-line'
+/** An outlined box, for the example on the home page. */
+export const BOX = 'rounded-panel border-2 border-primary'
+/** Ruled lines, for a list of titles with text. */
+export const RULED = 'border-t-primary border-b-line divide-line divide-y border-t-2 border-b'
 export const BUTTON =
-  'text-primary inline-flex min-h-[54px] items-center rounded-control bg-white px-[22px] font-bold shadow-[0_0_0_1px_rgba(20,22,26,0.1),0_8px_16px_-6px_rgba(20,22,26,0.18)] hover:text-secondary dark:bg-surface dark:ring-1 dark:ring-line'
+  'rounded-control ring-primary hover:bg-primary hover:text-on-primary inline-flex min-h-[54px] items-center px-6 font-bold ring-2 transition-colors ring-inset'
 export const NOTE = 'text-muted text-base leading-[1.45]'
 
 /** The dot grid behind a hero. Its parent is `relative`. */
@@ -47,11 +51,11 @@ export function ProductHero({
   return (
     <div className="relative isolate flex flex-col items-start">
       <Dots />
-      <p className="text-secondary font-semibold">{name} · by Totono</p>
-      <h1 className="mt-3 text-[clamp(38px,5.6vw,68px)] leading-[1] font-extrabold tracking-[-0.045em] text-balance">
+      <p className="text-muted">{name} · by Totono</p>
+      <h1 className="mt-3 text-[clamp(44px,8.4vw,108px)] leading-[0.93] font-extrabold tracking-[-0.05em]">
         {title}
       </h1>
-      <p className="text-on-surface-variant mt-4 max-w-[680px] text-xl text-pretty">{text}</p>
+      <p className="text-on-surface-variant mt-6 max-w-[680px] text-xl text-pretty">{text}</p>
       <div className="mt-6 flex max-w-full flex-wrap gap-3">
         <pre
           tabIndex={0}

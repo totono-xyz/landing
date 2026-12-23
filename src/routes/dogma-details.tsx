@@ -1,4 +1,4 @@
-import { CARD, Code, Command, NOTE, Part, ProductPage, Step } from '@/components/product'
+import { CARD, Code, Command, NOTE, Part, ProductPage, RULED, Step } from '@/components/product'
 import { ID, REPO } from '@/routes/dogma'
 
 // The technical page of Dogma. The facts come from skills/decisions/SKILL.md in
@@ -140,9 +140,9 @@ export default function DogmaDetailsRoute() {
             </>
           }
         >
-          <ul className={`${CARD} px-7 py-3`}>
+          <ul className={RULED}>
             {RULES.map(([rule, body]) => (
-              <li key={rule} className="border-line border-t py-4 first:border-t-0">
+              <li key={rule} className="py-4">
                 <p className="font-bold">{rule}</p> <p className={NOTE}>{body}</p>
               </li>
             ))}
@@ -228,7 +228,7 @@ export default function DogmaDetailsRoute() {
             </>
           }
         >
-          <ol className={`${CARD} p-7`}>
+          <ol className={`${CARD} p-5 sm:p-7`}>
             {STEPS.map(([step, body], i) => (
               <Step
                 key={step}

@@ -110,7 +110,7 @@ export function Example({
     <div className="group flex flex-col gap-[18px] [--wire-text:var(--color-on-primary)] [--wire:var(--color-primary)] has-checked:[--wire-text:#fff] has-checked:[--wire:var(--color-fill)] lg:grid lg:grid-cols-[minmax(0,1fr)_132px_minmax(0,1.12fr)] lg:gap-0">
       <div className={`${CARD} flex flex-col justify-center gap-3.5 p-5 sm:p-7`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-secondary text-base font-semibold">Try it: answer your agent</p>
+          <p className="text-muted">Try it: answer your agent</p>
           <span
             aria-hidden="true"
             className="rounded-full bg-(--wire) px-3 py-1 text-[15px] font-semibold text-(--wire-text) transition-colors duration-300"
@@ -121,7 +121,7 @@ export function Example({
         </div>
         <h2
           id="question"
-          className="text-[27px] leading-[1.15] font-extrabold tracking-[-0.02em] text-pretty"
+          className="text-[27px] leading-[1.12] font-extrabold tracking-[-0.025em] text-pretty lg:text-[32px]"
         >
           {question}
         </h2>

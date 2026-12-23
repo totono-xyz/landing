@@ -1,4 +1,4 @@
-import { BUTTON, CARD, Code, Dots, NOTE } from '@/components/product'
+import { BOX, BUTTON, Code } from '@/components/product'
 import { AGENT_LOGOS } from './agent-logos'
 
 function ArrowIcon() {
@@ -25,32 +25,22 @@ const OPTIONS = ['The price, minus shipping', 'The full price']
 /** Illustrative only: one product decision, as the decisions skill records it. Not live data. */
 function DecisionExample() {
   return (
-    <figure className="m-0 min-w-0 flex-1 basis-[420px]">
-      <div className={`${CARD} p-5 sm:p-7`}>
-        <p className="text-secondary text-base font-semibold">Example: your agent asks</p>
-        <p className="mt-2 text-2xl leading-[1.18] font-extrabold tracking-[-0.02em] text-pretty">
+    <figure className={`${BOX} m-0 min-w-0 flex-1 basis-[420px] overflow-hidden`}>
+      <div className="px-[22px] pt-6 pb-2">
+        <p className="text-muted">Example: your agent asks</p>
+        <p className="mt-1.5 text-2xl leading-[1.18] font-extrabold tracking-[-0.02em] text-pretty">
           A customer cancels after the order ships. What do they get back?
         </p>
-        <ol className="mt-5 flex flex-col gap-2.5">
+        <ol className="divide-line border-line mt-5 divide-y border-t font-bold">
           {OPTIONS.map((name, i) => (
-            <li
-              key={name}
-              className={`rounded-control flex items-center gap-3.5 border-2 px-3.5 py-3 font-bold ${
-                i === 0 ? 'border-accent bg-accent/10' : 'border-line'
-              }`}
-            >
-              <span
-                aria-hidden="true"
-                className={`grid size-8 shrink-0 place-items-center rounded-full font-mono text-[15px] font-medium ${
-                  i === 0 ? 'bg-fill text-white' : 'bg-background text-on-surface-variant'
-                }`}
-              >
-                {i + 1}
+            <li key={name} className={`flex gap-2 py-3.5 ${i === 0 ? 'text-secondary' : ''}`}>
+              <span aria-hidden="true" className="w-4 shrink-0">
+                {i + 1}.
               </span>
-              <span className="flex flex-1 flex-col sm:flex-row sm:items-center sm:justify-between">
+              <span className="flex flex-1 flex-wrap items-baseline justify-between gap-x-4">
                 {name}
                 {i === 0 && (
-                  <span className="text-secondary text-base font-semibold">
+                  <span className="text-base font-semibold">
                     <span className="sr-only">: </span>your answer
                   </span>
                 )}
@@ -59,16 +49,19 @@ function DecisionExample() {
           ))}
         </ol>
       </div>
-      <figcaption className={`${NOTE} mt-5 mb-2.5`}>
-        <p>It becomes a rule in your code:</p>
-      </figcaption>
-      <Code
-        name="src/refund.ts"
-        lines={[
-          '// A refund keeps the shipping cost (D-7c1f-1)',
-          'return order.total - order.shipping;',
-        ]}
-      />
+      <div className="bg-dark dark:border-line dark:border-t">
+        <figcaption className="text-dark-body px-[22px] pt-5">
+          <p>It becomes a rule in your code:</p>
+        </figcaption>
+        <Code
+          name="src/refund.ts"
+          className="rounded-none! dark:ring-0!"
+          lines={[
+            '// A refund keeps the shipping cost (D-7c1f-1)',
+            'return order.total - order.shipping;',
+          ]}
+        />
+      </div>
     </figure>
   )
 }
@@ -78,14 +71,15 @@ const EMAIL = 'toni.tralice@totono.xyz'
 function HeroSection() {
   return (
     <>
-      <section className="relative isolate mx-auto flex max-w-6xl flex-wrap items-center gap-x-14 gap-y-12 px-6 pt-10 pb-16 lg:pt-14 lg:pb-20">
-        <Dots />
+      <section className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-14 gap-y-12 px-6 pt-10 pb-16 lg:pt-14 lg:pb-20">
         <div className="min-w-0 flex-1 basis-[480px]">
-          <p className="text-secondary font-semibold">Nearshore agentic software factory</p>
+          <p className="text-muted">Nearshore agentic software factory</p>
 
           <h1 className="mt-3 text-[clamp(38px,5vw,62px)] leading-[1] font-extrabold tracking-[-0.045em] text-balance">
-            Ship your software faster, for less. <br className="hidden lg:block" />
-            <span className="text-secondary">You keep the product calls.</span>
+            <span className="block">Ship your software faster, for less.</span>{' '}
+            <span className="block">
+              You keep the <span className="text-secondary">product calls.</span>
+            </span>
           </h1>
 
           <p className="text-on-surface-variant mt-5 max-w-[500px] text-xl text-pretty">

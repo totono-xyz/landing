@@ -5,7 +5,6 @@ import {
   AgentSays,
   BEFORE,
   BUTTON,
-  CARD,
   Code,
   DarkBand,
   Example,
@@ -14,6 +13,7 @@ import {
   Part,
   ProductHero,
   ProductPage,
+  RULED,
   Step,
   WAITING,
   Who,
@@ -209,7 +209,7 @@ export default function SkilllibRoute() {
             </p>
           }
         >
-          <ul className={`${CARD} divide-line-soft divide-y px-6 py-2 sm:px-7`}>
+          <ul className={RULED}>
             {ASKS.map(([ask, command]) => (
               <li key={ask} className="flex flex-col gap-0.5 py-4">
                 <p className="font-bold">
@@ -247,11 +247,11 @@ export default function SkilllibRoute() {
               '}',
             ]}
           />
-          <dl className="grid gap-x-6 gap-y-5 sm:grid-cols-3">
+          <dl className={`${RULED} mt-3`}>
             {LIKE_NPM.map(([command, npm, what]) => (
-              <div key={command}>
+              <div key={command} className="grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[180px_1fr]">
                 <dt className="font-mono text-base font-medium">{command}</dt>
-                <dd className={`${NOTE} mt-1`}>
+                <dd className={NOTE}>
                   {what} Like <Name>{npm}</Name>.
                 </dd>
               </div>
