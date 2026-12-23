@@ -169,9 +169,38 @@ refunds | D-9a3e-2 | How long a return can take | 30-days
 sign-in | D-c20f-1 | How a customer signs in | email-link
 ```
 
+## When a request breaks a rule
+
+You ask for something that goes against an old answer. The agent has to tell you.
+
+- It makes a new decision: The new one replaces the old one. The agent builds it and asks you to confirm.
+- It doesn’t bend the test: If a test with a decision id fails, the agent reads that decision first. It must not change the test only to make it pass.
+
+## When many branches make decisions
+
+Each branch gets its own prefix, taken from a random id. So two branches almost never use the same id.
+
+If they do, one command finds it after the merge.
+
+ids from two branches
+
+```
+D-7c1f-1
+D-7c1f-2
+D-a41c-1 # another branch
+```
+
+## Limits
+
+Know these before you start.
+
+- It’s instructions, not enforcement. An agent can miss a decision, so still review its work.
+- Nothing blocks a merge by itself. The skill tells the agent to wait for your answers.
+- Your agent has no skills? Give it SKILL.md and ask it to follow “Set up a repo”.
+
 ## Set it up
 
-Run the first line in your terminal. Give the second one to your agent: it creates .decisions/ and adds a few lines to AGENTS.md.
+Run the first line in your terminal. Give the second one to your agent: it creates .decisions/, adds a few lines to AGENTS.md, and tells searches to skip replaced decisions.
 
 It won’t make up decisions from the code you already have. It starts with the next one.
 

@@ -1,8 +1,8 @@
 Dogma · by Totono
 
-# Build an app from decisions.
+# Know what your AI agent decided.
 
-A skill for coding agents. Your agent writes down the product decisions it makes, then asks you about them. Your answer becomes a rule.
+When you ask an agent for a feature, it makes choices about how your product works. Dogma makes it write those choices down and ask you. Your answer becomes a rule.
 
 ```
 npx skills add atralice/dogma --skill decisions
@@ -111,3 +111,28 @@ You ask for a feature. The code can’t answer every product question, so the ag
 - You: Add refunds for canceled orders.
 - Agent: Refunds are done. I need one answer from you. 14 files changed · 1 decision
 - The decision: The agent picked its best option and kept working. Its choice is in a file, waiting for your answer.
+
+## What you get
+
+You make the product decisions, and you can find them later.
+
+- No hidden choices: You see the product decisions your agent made, with the other options it had.
+- Questions you can answer fast: Each one has the options, an example and the risk. Reply with a number.
+- Work that doesn’t stop: The agent builds its best option and asks you when the work is done.
+- A memory for your product: The next agent, or the next person, can see what you decided and in which words.
+
+## What counts as a decision
+
+Dogma asks about what your app does for its users. It leaves the technical choices to your developers and agents.
+
+### Dogma asks you
+
+- What does a customer get back after a late cancel?
+- How many days does a customer have to return an item?
+
+### Dogma doesn’t ask you
+
+- Which library sends the email?
+- What is this function called?
+
+[How Dogma works](https://totono.xyz/dogma/details)[Dogma on GitHub](https://github.com/atralice/dogma)
