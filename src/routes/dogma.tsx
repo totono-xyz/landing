@@ -136,7 +136,7 @@ export default function DogmaRoute() {
         </>
       }
     >
-      <section className="mx-auto flex max-w-6xl flex-col gap-10 px-6 pt-8 pb-20 lg:gap-12 lg:pt-10 lg:pb-24">
+      <section className="mx-auto flex max-w-6xl flex-col gap-10 px-6 pt-8 pb-14 sm:pb-20 lg:gap-12 lg:pt-10 lg:pb-24">
         <ProductHero
           name="Dogma"
           title={

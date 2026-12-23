@@ -15,7 +15,11 @@ const ITEMS = [
 
 function OwnSection() {
   return (
-    <section id="own" aria-labelledby="own-title" className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
+    <section
+      id="own"
+      aria-labelledby="own-title"
+      className="mx-auto max-w-6xl px-6 py-14 sm:py-20 lg:py-24"
+    >
       <h2
         id="own-title"
         className="text-[clamp(34px,4.4vw,56px)] leading-[1] font-extrabold tracking-[-0.04em] text-balance"

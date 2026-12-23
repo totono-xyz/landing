@@ -26,7 +26,7 @@ const OPTIONS = ['The price, minus shipping', 'The full price']
 function DecisionExample() {
   return (
     <figure className={`${BOX} m-0 min-w-0 flex-1 basis-[420px] overflow-hidden`}>
-      <div className="px-[22px] pt-6 pb-2">
+      <div className="px-4 pt-6 pb-2 sm:px-[22px]">
         <p className="text-muted">Example: your agent asks</p>
         <p className="mt-1.5 text-2xl leading-[1.18] font-extrabold tracking-[-0.02em] text-pretty">
           A customer cancels after the order ships. What do they get back?
@@ -50,7 +50,7 @@ function DecisionExample() {
         </ol>
       </div>
       <div className="bg-dark dark:border-line dark:border-t">
-        <figcaption className="text-dark-body px-[22px] pt-5">
+        <figcaption className="text-dark-body px-4 pt-5 sm:px-[22px]">
           <p>It becomes a rule in your code:</p>
         </figcaption>
         <Code
@@ -71,7 +71,7 @@ const EMAIL = 'toni.tralice@totono.xyz'
 function HeroSection() {
   return (
     <>
-      <section className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-14 gap-y-12 px-6 pt-10 pb-16 lg:pt-14 lg:pb-20">
+      <section className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-14 gap-y-10 px-6 pt-8 pb-12 sm:pt-10 sm:pb-16 lg:pt-14 lg:pb-20">
         <div className="min-w-0 flex-1 basis-[480px]">
           <p className="text-muted">Nearshore agentic software factory</p>
 
@@ -88,11 +88,11 @@ function HeroSection() {
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">
-            <div className="relative">
+            <div className="relative max-sm:w-full">
               <a
                 href={`mailto:${EMAIL}`}
                 data-copy={EMAIL}
-                className="bg-fill hover:bg-fill-hover rounded-control inline-flex min-h-[54px] items-center gap-2.5 px-6 font-bold text-white transition-colors"
+                className="bg-fill hover:bg-fill-hover rounded-control inline-flex min-h-[54px] items-center gap-2.5 px-6 font-bold text-white transition-colors max-sm:w-full max-sm:justify-center"
               >
                 Email us
                 <ArrowIcon />

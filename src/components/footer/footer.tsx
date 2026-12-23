@@ -2,10 +2,13 @@ import type { ReactNode } from 'react'
 
 const EMAIL = 'toni.tralice@totono.xyz'
 
+const TOOLS = [
+  ['skilllib', '/skilllib', 'Manage agent skills like dependencies.'],
+  ['Dogma', '/dogma', 'Build an app from decisions.'],
+] as const
+
 const LINKS = [
   ['About', '/about'],
-  ['skilllib', '/skilllib'],
-  ['Dogma', '/dogma'],
   ['Nearshore AI development', '/nearshore-ai-software-development'],
   ['FAQ', '/faq'],
   ['Contact', '/contact'],
@@ -17,6 +20,16 @@ function Footer({ children }: { children?: ReactNode }) {
   return (
     <footer className="border-line text-muted mt-auto w-full border-t text-base">
       <div className="mx-auto flex max-w-6xl flex-col gap-5 px-6 py-9">
+        <nav aria-label="Our tools" className="grid gap-x-14 gap-y-5 pb-3 sm:grid-cols-2">
+          {TOOLS.map(([name, href, text]) => (
+            <a key={href} href={href} className="group/tool block py-1">
+              <span className="text-primary group-hover/tool:text-secondary text-2xl font-extrabold tracking-[-0.02em] transition-colors">
+                {name} <span aria-hidden="true">→</span>
+              </span>{' '}
+              <span className="mt-0.5 block">{text}</span>
+            </a>
+          ))}
+        </nav>
         {children && (
           <nav
             aria-label="This page"

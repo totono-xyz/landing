@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from 'react'
+import { Fragment, type CSSProperties, type ReactNode } from 'react'
 import { Footer } from '@/components/footer'
 import { TopNavBar } from '@/components/top-nav-bar'
 import { cn } from '@/utils/cn'
@@ -10,9 +10,9 @@ export const CARD =
 /** An outlined box, for the example on the home page. */
 export const BOX = 'rounded-panel border-2 border-primary'
 /** Ruled lines, for a list of titles with text. */
-export const RULED = 'border-t-primary border-b-line divide-line divide-y border-t-2 border-b'
+export const RULED = 'border-t-primary divide-line divide-y border-t-2'
 export const BUTTON =
-  'rounded-control ring-primary hover:bg-primary hover:text-on-primary inline-flex min-h-[54px] items-center px-6 font-bold ring-2 transition-colors ring-inset'
+  'rounded-control ring-primary hover:bg-primary hover:text-on-primary inline-flex min-h-[54px] items-center max-sm:w-full max-sm:justify-center px-6 font-bold ring-2 transition-colors ring-inset'
 export const NOTE = 'text-muted text-base leading-[1.45]'
 
 /** The dot grid behind a hero. Its parent is `relative`. */
@@ -59,7 +59,7 @@ export function ProductHero({
       <div className="mt-6 flex max-w-full flex-wrap gap-3">
         <pre
           tabIndex={0}
-          className="bg-dark text-on-dark dark:ring-dark-line rounded-control max-w-full overflow-x-auto px-5 py-4 font-mono text-[15px] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_14px_28px_-10px_rgba(15,18,24,0.5)] dark:ring-1"
+          className="bg-dark text-on-dark dark:ring-dark-line rounded-control max-w-full overflow-x-auto px-5 py-4 font-mono text-[15px] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_14px_28px_-10px_rgba(15,18,24,0.5)] max-sm:w-full max-sm:whitespace-pre-wrap dark:ring-1"
         >
           <Command prompt="$">{command}</Command>
         </pre>
@@ -86,7 +86,7 @@ export function DarkBand({
 }) {
   return (
     <section id={id} className="bg-dark dark:border-line text-white dark:border-y">
-      <div className="mx-auto flex max-w-6xl flex-col gap-12 px-6 py-20 lg:gap-14 lg:py-24">
+      <div className="mx-auto flex max-w-6xl flex-col gap-12 px-6 py-14 sm:py-20 lg:gap-14 lg:py-24">
         <div className="grid items-end gap-x-14 gap-y-6 lg:grid-cols-2">
           <h2 className="text-[clamp(34px,4.4vw,56px)] leading-[1] font-extrabold tracking-[-0.04em] text-balance">
             {title}
@@ -140,6 +140,12 @@ function paint(text: string) {
   )
 }
 
+/** Where the rest of a wrapped line starts: 2 characters after the start of its text. */
+function hang(line: Line) {
+  const text = isDiff(line) ? ('add' in line ? line.add : line.del) : line
+  return (typeof text === 'string' ? text.search(/\S|$/) : 0) + 2
+}
+
 /** A file or a terminal. `<pre>` keeps the lines in the markdown copy of the page too. */
 export function Code({
   name,
@@ -161,13 +167,13 @@ export function Code({
         className,
       )}
     >
-      <p className="text-dark-body px-[22px] pt-3.5 wrap-anywhere">
+      <p className="text-dark-body px-[22px] pt-3.5 wrap-anywhere max-sm:px-4">
         {label && <span className="sr-only">{`${label}: `}</span>}
         {name}
       </p>
       <pre
         tabIndex={0}
-        className="focus-visible:outline-accent-on-dark grid overflow-x-auto pt-2.5 pb-4 font-mono leading-[1.65] focus-visible:outline-3 focus-visible:-outline-offset-3"
+        className="focus-visible:outline-accent-on-dark grid overflow-x-auto pt-2.5 pb-4 font-mono leading-[1.65] focus-visible:outline-3 focus-visible:-outline-offset-3 max-sm:grid-cols-1 max-sm:text-[13px]"
       >
         {lines.map((line, i) => {
           const add = isDiff(line) && 'add' in line
@@ -176,14 +182,23 @@ export function Code({
             // The grid does not show the line break. A copy of the text and the markdown keep it.
             <Fragment key={i}>
               <span
-                style={add || del ? { animationDelay: `${i * 0.07}s` } : undefined}
                 className={cn(
                   // An empty line keeps the height of one line.
                   'block min-h-[1lh] min-w-max px-[22px]',
+                  // On a phone a long line wraps, and its next lines are indented.
+                  'max-sm:min-w-0 max-sm:pr-3 max-sm:pl-[calc(16px+var(--hang,2ch))] max-sm:indent-[calc(-1*var(--hang,2ch))] max-sm:wrap-anywhere max-sm:whitespace-pre-wrap',
                   (add || del) && 'motion-safe:animate-row',
                   add && 'bg-ok-on-dark/16',
                   del && 'bg-[rgba(255,120,108,0.17)] text-[#ffb3ab]',
                 )}
+                style={
+                  add || del || hang(line) > 2
+                    ? ({
+                        '--hang': `${hang(line)}ch`,
+                        animationDelay: add || del ? `${i * 0.07}s` : undefined,
+                      } as CSSProperties)
+                    : undefined
+                }
               >
                 {diff && <span className="text-dark-muted">{add ? '+ ' : del ? '- ' : '  '}</span>}
                 {add
@@ -210,7 +225,18 @@ export function Command({ prompt, children }: { prompt: string; children: string
       <span aria-hidden="true" className="text-dark-muted select-none">
         {prompt}{' '}
       </span>
-      <span className="select-all">{children}</span>
+      <span className="select-all">
+        {children.split(/(--\S+)/).map((part, i) =>
+          // A flag does not break after its dashes.
+          i % 2 ? (
+            <span key={i} className="whitespace-nowrap">
+              {part}
+            </span>
+          ) : (
+            part
+          ),
+        )}
+      </span>
     </>
   )
 }

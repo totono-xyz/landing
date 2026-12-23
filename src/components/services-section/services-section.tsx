@@ -21,7 +21,7 @@ function ServicesSection() {
     <section
       id="price"
       aria-labelledby="price-title"
-      className="mx-auto max-w-6xl px-6 py-20 lg:py-24"
+      className="mx-auto max-w-6xl px-6 py-14 sm:py-20 lg:py-24"
     >
       <div className="grid gap-x-14 gap-y-10 lg:grid-cols-[1.35fr_1fr] lg:gap-y-14">
         <div>

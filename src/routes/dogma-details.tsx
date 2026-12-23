@@ -108,7 +108,7 @@ export default function DogmaDetailsRoute() {
         </>
       }
     >
-      <div className="mx-auto max-w-6xl px-6 pt-6 pb-22">
+      <div className="mx-auto max-w-6xl px-6 pt-6 pb-14 sm:pb-22">
         <p>
           <a href="/dogma" className={`${LINK} inline-flex min-h-11 items-center`}>
             ← Back to Dogma

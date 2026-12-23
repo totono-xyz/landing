@@ -63,7 +63,7 @@ function Loads() {
           <p className="text-muted">Example</p>{' '}
           <h2
             id="loads"
-            className="text-[27px] leading-[1.12] font-extrabold tracking-[-0.025em] lg:text-[32px]"
+            className="text-2xl leading-[1.12] font-extrabold tracking-[-0.025em] sm:text-[27px] lg:text-[32px]"
           >
             What loads in each repo
           </h2>
@@ -156,7 +156,7 @@ export default function SkilllibRoute() {
         </>
       }
     >
-      <section className="mx-auto flex max-w-6xl flex-col gap-10 px-6 pt-8 pb-20 lg:gap-12 lg:pt-10 lg:pb-24">
+      <section className="mx-auto flex max-w-6xl flex-col gap-10 px-6 pt-8 pb-14 sm:pb-20 lg:gap-12 lg:pt-10 lg:pb-24">
         <ProductHero
           name="skilllib"
           title={
@@ -223,7 +223,7 @@ export default function SkilllibRoute() {
         </div>
       </DarkBand>
 
-      <div className="mx-auto max-w-6xl px-6 pt-4 pb-20 lg:pb-24 [&>section:first-child]:border-t-0">
+      <div className="mx-auto max-w-6xl px-6 pt-4 pb-14 sm:pb-20 lg:pb-24 [&>section:first-child]:border-t-0">
         <Part
           id="agents"
           title="Your agents run it"
@@ -237,7 +237,7 @@ export default function SkilllibRoute() {
           <ul className={RULED}>
             {ASKS.map(([ask, command]) => (
               <li key={ask} className="flex flex-col gap-0.5 py-4">
-                <p className="font-bold">
+                <p className="font-bold text-balance">
                   {ask}
                   <span className="sr-only"> The agent runs: </span>
                 </p>
@@ -297,16 +297,20 @@ export default function SkilllibRoute() {
             </>
           }
         >
-          <div className="rounded-panel overflow-x-auto" tabIndex={0}>
+          <a
+            href="/skilllib-app.svg"
+            className="rounded-panel max-sm:rounded-control block overflow-hidden"
+          >
             <img
               src="/skilllib-app.svg"
               width="1031"
               height="636"
               loading="lazy"
               alt="The skilllib terminal app: your repos on the left, the skills of one repo with their issues on the right, and the fixes for one skill below"
-              className="h-auto w-full min-w-[640px]"
+              className="h-auto w-full"
             />
-          </div>
+            <span className="sr-only">Open the picture of the app</span>
+          </a>
         </Part>
 
         <div className="mt-14 flex flex-wrap justify-center gap-3">

@@ -40,7 +40,7 @@ function Out({ href, children }: { href: string; children: ReactNode }) {
 function ToolsSection() {
   return (
     <section id="tools" className="bg-dark dark:border-line text-white dark:border-y">
-      <div className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
+      <div className="mx-auto max-w-6xl px-6 py-14 sm:py-20 lg:py-24">
         <span className="text-dark-muted mb-3 block">Our tools</span>
         <h2 className="mb-3 text-[34px] leading-[1.08] font-extrabold tracking-[-0.03em] text-balance">
           Two tools that keep the agents on track.

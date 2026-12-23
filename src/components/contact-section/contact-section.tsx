@@ -11,7 +11,7 @@ const NEXT = [
 function ContactSection() {
   return (
     <section id="contact" className="bg-fill text-white">
-      <div className="mx-auto grid max-w-6xl gap-x-14 gap-y-10 px-6 py-20 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:py-24">
+      <div className="mx-auto grid max-w-6xl gap-x-14 gap-y-10 px-6 py-14 sm:py-20 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:py-24">
         <div>
           <h2 className="text-[clamp(44px,7vw,92px)] leading-[0.95] font-extrabold tracking-[-0.05em] text-balance">
             Tell us what you want built.

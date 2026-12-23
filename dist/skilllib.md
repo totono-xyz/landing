@@ -79,4 +79,6 @@ Run skilllib. You see where each skill comes from, how often it was used and wha
 
 What skilllib removes goes to a backup, and you can put it back.
 
+[Open the picture of the app](https://totono.xyz/skilllib-app.svg)
+
 [Read the docs on GitHub](https://github.com/atralice/skillLib#readme)
